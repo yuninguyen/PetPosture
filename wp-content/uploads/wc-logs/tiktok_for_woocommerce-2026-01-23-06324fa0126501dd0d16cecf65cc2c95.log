@@ -1,0 +1,62 @@
+2026-01-23T18:30:58+00:00 DEBUG POST: https://business-api.tiktok.com/open_api/v1.2/tbp/business_profile/store/update/
+
+{"business_platform":"WOO_COMMERCE","external_business_id":"tt4b_woocommerce_69029d40b3408","net_gmv":[{"interval":"LIFETIME","max":0,"min":0,"unit":"CURRENCY"}],"net_order_count":[{"interval":"LIFETIME","max":0,"min":0,"unit":"COUNT"}],"tenure":{"min":13,"max":13,"unit":"DAYS"},"extra_data":"1.3.7"}
+ ajax: no
+2026-01-23T18:30:58+00:00 DEBUG Tt4b_Mapi_Class::mapi_post: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 103
+X-Api-Deprecation-Info: API for Business Version 1.3 is now live. To avoid disruption to your business, we recommend you migrate all calls to v1.3 as soon as possible. Please visit our migration guide for more details: https://ads.tiktok.com/marketing_api/docs?id=1740029169927169
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 2026012402305860D2E9D834EF2EC22844
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+x-tt-trace-host: 0138acbc369e5a9bbb7697b51cacc3c9ccda38b3108a4d156e5b43bb280736f3ac3171bdb8ae31faeecfba4a27522bb1b85b015119b7416e0260d8458e66d7acb40cb4e7511cced72b272b83611ebef7f78baade58ed15b7a6c8f2d9677e31f15e9ab81c5a5f4439b0002774d6279e48d0
+x-tt-trace-id: 00-26012402305860D2E9D834EF2EC22844-58B2D66B7179AC0E-00
+Server: TLB
+X-Origin-Response-Time: 7,23.210.250.101
+X-Akamai-Request-ID: 5f9ee6a1.480e0b30
+Expires: Fri, 23 Jan 2026 18:30:58 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Fri, 23 Jan 2026 18:30:58 GMT
+X-Cache: TCP_MISS from a23-46-181-144.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-936f61a0f9f4a4fdf0fa53932a9b1fb9) (-)
+Connection: close
+X-Cache-Remote: TCP_MISS from a23-210-250-101.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-936f61a0f9f4a4fdf0fa53932a9b1fb9) (-)
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=230, origin; dur=7
+Server-Timing: inner; dur=5
+X-Parent-Response-Time: 232,23.46.181.144
+
+{"code":40104,"message":"The access_token is empty.","request_id":"2026012402305860D2E9D834EF2EC22844"}
+2026-01-23T18:30:58+00:00 DEBUG POST: https://biz-api.tiktok.com/plugin/v1.0/partner_insights/update/?external_data=eyJleHRlcm5hbF9idXNpbmVzc19pZCI6InR0NGJfd29vY29tbWVyY2VfNjkwMjlkNDBiMzQwOCIsImJ1c2luZXNzX3BsYXRmb3JtIjoiV09PX0NPTU1FUkNFIiwibG9jYWxlIjoiZW4iLCJ2ZXJzaW9uIjoiMS41IiwidGltZXN0YW1wIjoiMTc2MjE4MDE5NTAwMCIsInRpbWV6b25lIjoiR01UKzAwOjAwIiwiZW1haWwiOiJ5dW5pbmd1eWVuLml0QGdtYWlsLmNvbSIsImluZHVzdHJ5X2lkIjoiMjkxNDA4Iiwic3RvcmVfbmFtZSI6IlBldFBvc3R1cmUiLCJ3ZWJzaXRlX3VybCI6Imh0dHBzOi8vbW9jY2FzaW4tYmFkZ2VyLTI5MTEzMC5ob3N0aW5nZXJzaXRlLmNvbSIsImRvbWFpbiI6Imh0dHBzOi8vbW9jY2FzaW4tYmFkZ2VyLTI5MTEzMC5ob3N0aW5nZXJzaXRlLmNvbSIsImFwcF9pZCI6Ijc1Njg1MDYzMDg0NzU5Mjg1OTMiLCJyZWRpcmVjdF91cmkiOiJodHRwczovL21vY2Nhc2luLWJhZGdlci0yOTExMzAuaG9zdGluZ2Vyc2l0ZS5jb20vd3AtYWRtaW4vIiwiaG1hYyI6IjcyNWFjN2JkYjM5YzgwODU3ZWMyZjIwZjFjYTQxODI2N2RmNGM3ZGEzZmE1ZjYyMzg1OTk1NGE4MjZmNDkxYmIiLCJjbG9zZV9tZXRob2QiOiJyZWRpcmVjdF9pbnNpZGVfdGlrdG9rIiwiZXh0cmFfZGF0YSI6IntcInZlcnNpb25cIjpcIjEuMy43XCJ9IiwiY3VycmVuY3kiOiJVU0QiLCJjb3VudHJ5X3JlZ2lvbiI6IlVTIiwiaXNfZW1haWxfdmVyaWZpZWQiOnRydWUsImlzX3ZlcmlmaWVkIjp0cnVlLCJuZXRfZ212IjpbeyJpbnRlcnZhbCI6IkxJRkVUSU1FIiwibWluIjowLCJtYXgiOjAsInVuaXQiOiJDVVJSRU5DWSJ9XSwibmV0X29yZGVyX2NvdW50IjpbeyJpbnRlcnZhbCI6IkxJRkVUSU1FIiwibWluIjowLCJtYXgiOjAsInVuaXQiOiJDT1VOVCJ9XSwidGVudXJlIjp7Im1pbiI6MCwidW5pdCI6IkRBWVMifSwiYWRkcmVzc18xIjoiIiwiYWRkcmVzc18yIjoiIiwiY2l0eSI6IiIsInN0YXRlIjoiRGVsYXdhcmUiLCJ6aXBfY29kZSI6IiJ9
+
+{"contact_info":{"advertiser_id":"","email":"yuninguyen.it@gmail.com","phone":"","first_name":"Yuni","last_name":"Nguyen"},"company_info":{"registration_country":"US","website_url":"moccasin-badger-291130.hostingersite.com","number_skus":59,"has_google_pixel":false,"has_meta_pixel":false,"store_tenure":0},"budget_indicators":{"l30gmv":"TIER_1","l30orders":"TIER_1"},"plan_type":"defaultplan","other_indicators":"{\"plugin_version\":\"1.3.7\",\"woocommerce_version\":\"10.4.3\"}"}
+ ajax: no
+2026-01-23T18:31:00+00:00 DEBUG Tt4b_Mapi_Class::partner_insights_update: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 20260124023059786F671CB9183A3FEAD4
+X_tt_logid: 20260124023059786F671CB9183A3FEAD4
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+Server-Timing: inner; dur=815
+x-tt-trace-host: 0138acbc369e5a9bbb7697b51cacc3c9ccb0ab45cf3aef3c0f310a8f8e47421725aad697d52b18a6883ba00df60c3f6e3268d77ede4e124b462200f4528c90efa9e7eb23fff7bc6ae6e6aa5ffdf48596b529e3940968c9265eaede284b9d2945b0
+x-tt-trace-id: 00-260124023059786F671CB9183A3FEAD4-66B6B5B759C9A35A-00
+Server: TLB
+Content-Encoding: gzip
+Expires: Fri, 23 Jan 2026 18:31:00 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Fri, 23 Jan 2026 18:31:00 GMT
+Content-Length: 168
+X-Cache: TCP_MISS from a23-33-41-144.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-6bbb0b00129197009f3171ac050b188c) (-)
+Connection: close
+Vary: Accept-Encoding
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=1, origin; dur=1545
+X-Origin-Response-Time: 1545,23.33.41.144
+X-Akamai-Request-ID: ae7a3e0
+
+{"code":0,"message":"OK","request_id":"20260124023059786F671CB9183A3FEAD4","data":{"BaseResp":{"Extra":{"Addr":"172.18.49.133","LogID":"20260124023059786F671CB9183A3FEAD4"},"StatusCode":0,"StatusMessage":""}}}

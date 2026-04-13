@@ -1,0 +1,64 @@
+2026-01-26T18:33:47+00:00 DEBUG POST: https://business-api.tiktok.com/open_api/v1.2/tbp/business_profile/store/update/
+
+{"business_platform":"WOO_COMMERCE","external_business_id":"tt4b_woocommerce_69029d40b3408","net_gmv":[{"interval":"LIFETIME","max":0,"min":0,"unit":"CURRENCY"}],"net_order_count":[{"interval":"LIFETIME","max":0,"min":0,"unit":"COUNT"}],"tenure":{"min":16,"max":16,"unit":"DAYS"},"extra_data":"1.3.7"}
+ ajax: no
+2026-01-26T18:33:47+00:00 DEBUG Tt4b_Mapi_Class::mapi_post: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Content-Length: 103
+X-Api-Deprecation-Info: API for Business Version 1.3 is now live. To avoid disruption to your business, we recommend you migrate all calls to v1.3 as soon as possible. Please visit our migration guide for more details: https://ads.tiktok.com/marketing_api/docs?id=1740029169927169
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 20260127023346668490935A83E2138C42
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+x-tt-trace-host: 0138acbc369e5a9bbb7697b51cacc3c9ccd316da0102c1aaf9001130da223b26490bea983191c3cb8fd79221d7d27ff4cc88e1b5f758174775eeba0126b87f76e8341c2a197f822e62b91608db0aa9fb46b7c01b9bb149f40e196165dad357e08a94d637a07dd84872d4449087b3d697c4
+x-tt-trace-id: 00-260127023346668490935A83E2138C42-3735B9CF2F3CF328-00
+Server: TLB
+X-Origin-Response-Time: 7,23.221.208.177
+X-Akamai-Request-ID: 7126ea3c.b7db2dc
+Expires: Mon, 26 Jan 2026 18:33:47 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Mon, 26 Jan 2026 18:33:47 GMT
+X-Cache: TCP_MISS from a23-44-200-102.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-936f61a0f9f4a4fdf0fa53932a9b1fb9) (-)
+Connection: close
+X-Cache-Remote: TCP_MISS from a23-221-208-177.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-936f61a0f9f4a4fdf0fa53932a9b1fb9) (-)
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=241, origin; dur=7
+Server-Timing: inner; dur=5
+X-Parent-Response-Time: 243,23.44.200.102
+
+{"code":40104,"message":"The access_token is empty.","request_id":"20260127023346668490935A83E2138C42"}
+2026-01-26T18:33:47+00:00 DEBUG POST: https://biz-api.tiktok.com/plugin/v1.0/partner_insights/update/?external_data=eyJleHRlcm5hbF9idXNpbmVzc19pZCI6InR0NGJfd29vY29tbWVyY2VfNjkwMjlkNDBiMzQwOCIsImJ1c2luZXNzX3BsYXRmb3JtIjoiV09PX0NPTU1FUkNFIiwibG9jYWxlIjoiZW4iLCJ2ZXJzaW9uIjoiMS41IiwidGltZXN0YW1wIjoiMTc2MjE4MDE5NTAwMCIsInRpbWV6b25lIjoiR01UKzAwOjAwIiwiZW1haWwiOiJ5dW5pbmd1eWVuLml0QGdtYWlsLmNvbSIsImluZHVzdHJ5X2lkIjoiMjkxNDA4Iiwic3RvcmVfbmFtZSI6IlBldFBvc3R1cmUiLCJ3ZWJzaXRlX3VybCI6Imh0dHBzOi8vbW9jY2FzaW4tYmFkZ2VyLTI5MTEzMC5ob3N0aW5nZXJzaXRlLmNvbSIsImRvbWFpbiI6Imh0dHBzOi8vbW9jY2FzaW4tYmFkZ2VyLTI5MTEzMC5ob3N0aW5nZXJzaXRlLmNvbSIsImFwcF9pZCI6Ijc1Njg1MDYzMDg0NzU5Mjg1OTMiLCJyZWRpcmVjdF91cmkiOiJodHRwczovL21vY2Nhc2luLWJhZGdlci0yOTExMzAuaG9zdGluZ2Vyc2l0ZS5jb20vd3AtYWRtaW4vIiwiaG1hYyI6IjcyNWFjN2JkYjM5YzgwODU3ZWMyZjIwZjFjYTQxODI2N2RmNGM3ZGEzZmE1ZjYyMzg1OTk1NGE4MjZmNDkxYmIiLCJjbG9zZV9tZXRob2QiOiJyZWRpcmVjdF9pbnNpZGVfdGlrdG9rIiwiZXh0cmFfZGF0YSI6IntcInZlcnNpb25cIjpcIjEuMy43XCJ9IiwiY3VycmVuY3kiOiJVU0QiLCJjb3VudHJ5X3JlZ2lvbiI6IlVTIiwiaXNfZW1haWxfdmVyaWZpZWQiOnRydWUsImlzX3ZlcmlmaWVkIjp0cnVlLCJuZXRfZ212IjpbeyJpbnRlcnZhbCI6IkxJRkVUSU1FIiwibWluIjowLCJtYXgiOjAsInVuaXQiOiJDVVJSRU5DWSJ9XSwibmV0X29yZGVyX2NvdW50IjpbeyJpbnRlcnZhbCI6IkxJRkVUSU1FIiwibWluIjowLCJtYXgiOjAsInVuaXQiOiJDT1VOVCJ9XSwidGVudXJlIjp7Im1pbiI6MCwidW5pdCI6IkRBWVMifSwiYWRkcmVzc18xIjoiIiwiYWRkcmVzc18yIjoiIiwiY2l0eSI6IiIsInN0YXRlIjoiRGVsYXdhcmUiLCJ6aXBfY29kZSI6IiJ9
+
+{"contact_info":{"advertiser_id":"","email":"yuninguyen.it@gmail.com","phone":"","first_name":"Yuni","last_name":"Nguyen"},"company_info":{"registration_country":"US","website_url":"moccasin-badger-291130.hostingersite.com","number_skus":59,"has_google_pixel":false,"has_meta_pixel":false,"store_tenure":0},"budget_indicators":{"l30gmv":"TIER_1","l30orders":"TIER_1"},"plan_type":"defaultplan","other_indicators":"{\"plugin_version\":\"1.3.7\",\"woocommerce_version\":\"10.4.3\"}"}
+ ajax: no
+2026-01-26T18:33:48+00:00 DEBUG Tt4b_Mapi_Class::partner_insights_update: Response: 
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-Domain-Change-Info: We have moved to the new domain business-api.tiktok.com for API services after the Platform Upgrade on 09/30/2021. Please update all of your requests with the new domain if you haven't done so already. For more information, please visit https://ads.tiktok.com/marketing_api/docs?rid=esb88xalm6m&id=1709207085043713
+X-Tt-Logid: 20260127023347D9AB2A13B419419C27E1
+X_tt_logid: 20260127023347D9AB2A13B419419C27E1
+Access-Control-Expose-Headers: x-tt-traceflag,x-tt-logid
+x-tt-trace-host: 0138acbc369e5a9bbb7697b51cacc3c9ccd601d687f1c5b076b6efb6d769de58110119b349f09e9144710a1a468524a397e949bf9dfc14d894d655e8a62b2ab53dcacb49f5be307b652bc0cfc12bf55dba084d89071d5832063879fd0a561652212dafca2b77805c55699d85f09b3ee45d
+x-tt-trace-id: 00-260127023347D9AB2A13B419419C27E1-08A39F079B55E0CF-00
+Server: TLB
+Content-Encoding: gzip
+Content-Length: 167
+X-Origin-Response-Time: 833,23.54.124.202
+X-Akamai-Request-ID: 74c5f797.2da20310
+Expires: Mon, 26 Jan 2026 18:33:48 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Mon, 26 Jan 2026 18:33:48 GMT
+X-Cache: TCP_MISS from a104-70-121-52.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-6bbb0b00129197009f3171ac050b188c) (-)
+Connection: close
+Vary: Accept-Encoding
+X-Cache-Remote: TCP_MISS from a23-54-124-202.deploy.akamaitechnologies.com (AkamaiGHost/22.4.0.1-6bbb0b00129197009f3171ac050b188c) (-)
+x-tt-trace-tag: id=16;cdn-cache=miss;type=dyn
+Server-Timing: cdn-cache; desc=MISS, edge; dur=278, origin; dur=833
+Server-Timing: inner; dur=824
+X-Parent-Response-Time: 1111,104.70.121.52
+
+{"code":0,"message":"OK","request_id":"20260127023347D9AB2A13B419419C27E1","data":{"BaseResp":{"Extra":{"Addr":"172.18.49.147","LogID":"20260127023347D9AB2A13B419419C27E1"},"StatusCode":0,"StatusMessage":""}}}

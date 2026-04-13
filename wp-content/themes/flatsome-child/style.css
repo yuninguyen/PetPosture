@@ -1,0 +1,4064 @@
+/*
+Theme Name: Flatsome Child
+Description: This is a child theme for Flatsome Theme
+Author: UX Themes
+Template: flatsome
+Version: 3.0
+*/
+
+/*************** ADD CUSTOM CSS HERE.   ***************/
+
+
+@media only screen and (max-width: 48em) {
+/*************** ADD MOBILE ONLY CSS HERE  ***************/
+
+
+}
+
+/* =========================== */
+/* CẤU HÌNH CHUNG (FONT & PRODUCT PAGE) */
+/* =========================== */
+
+/* Fix lỗi tải font chậm */
+body, html {
+    font-family: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* =========================== */
+/* === SINGLE PRODUCT PAGE === */
+/* =========================== */
+
+/* 1. Tiêu đề Sản phẩm */
+.product-main .product-title,
+.product-info .product-title,
+h1.product-title {
+    display: block !important;
+    visibility: visible !important;
+    letter-spacing: 0.03em !important; /* Giữ letter-spacing theo yêu cầu của bạn */
+    font-weight: 700 !important;
+    color: #3e4c57 !important; /* Màu Slate Blue chữ ký */
+    margin-bottom: 10px !important; /* Tăng khoảng cách để thoáng hơn với phần giá */
+    
+    /* Cấu trúc để giữ gạch cam đúng vị trí */
+    position: relative !important;
+    padding-bottom: 15px !important; 
+    border: none !important;
+}
+
+.product-main .product-title::after, 
+.product-info .product-title::after, 
+h1.product-title::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 40px !important;
+    height: 2px !important; /* Độ dày 2px trông sang trọng hơn 1px */
+    background-color: #df8448 !important; /* Màu Cam thương hiệu */
+    display: block !important;
+}
+
+/* 2. Màu giá sản phẩm: Slate Blue đồng bộ */
+bdi { 
+    color: #3e4c57 !important; 
+}
+
+/* 3. Ẩn tiêu đề Related Products để tạo không gian thoáng */
+.product-section-title { 
+    display: none !important; 
+}
+
+.single-product .title-page h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+margin-bottom: 25px !important;
+}
+
+
+/* 4. Đồng bộ chiều cao Quantity & Add to Cart (50px) */
+.product-info form.cart {
+    display: flex !important;
+    flex-flow: row nowrap !important; /* Ép hàng ngang + Không wrap */
+    align-items: stretch !important;  /* Đảm bảo chiều cao luôn bằng nhau */
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+/* Cố định chiều rộng ô số lượng để không bị bóp méo */
+.product-info .quantity {
+    margin: 0 !important;
+    flex-shrink: 0 !important; /* Không cho phép ô này bị co lại quá mức */
+    display: flex !important;
+}
+
+.product-info .quantity .minus,
+.product-info .quantity .plus {
+    height: 50px !important; /* Cố định độ cao chuẩn */
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+    background-color: #fff !important;
+    border-radius: 0 !important;
+}
+
+.quantity input[type=number] {
+	height: 50px !important;
+}
+
+/* 5. Nút Add to Cart: Cam Signature & Hover */
+.product-info button.single_add_to_cart_button, .single_add_to_cart_button {
+    height: 50px !important; /* Khớp tuyệt đối với Quantity */
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    flex-grow: 1 !important;
+	  white-space: nowrap !important; /* Giữ chữ trên 1 hàng duy nhất */
+	  margin: 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Hiệu ứng tương tác cao cấp */
+.product-info button.single_add_to_cart_button:hover,
+.single_add_to_cart_button:hover {
+    background-color: #c6713a !important; /* Cam đậm hơn khi hover */
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(223, 132, 72, 0.2) !important;
+}
+
+/* ===- TRUST BADGES: SINGLE PRODUCT === */
+
+/* 1. Ép Row luôn nằm ngang và không cho phép xuống dòng trên mọi thiết bị */
+.row.trust-badge-single-product {
+display: flex !important;
+    flex-wrap: wrap !important; /* Cho phép xuống dòng khi hết chỗ */
+    justify-content: center !important; /* Cân đối ra giữa toàn bộ khối */
+    align-items: flex-start !important;
+    gap: 20px 0 !important; /* Khoảng cách dọc khi xuống dòng */
+    margin: 30px auto !important;
+    width: 100% !important;
+    max-width: 1100px !important; /* Giới hạn độ rộng để căn giữa đẹp hơn */
+
+}
+
+/* 2. Căn chỉnh từng cột chứa Icon */
+.row.trust-badge-single-product .col {
+    flex: 1 1 0 !important; /* Chia đều 25% diện tích cho mỗi mục */
+    min-width: 0 !important; /* Cho phép thu nhỏ linh hoạt trên Phone hẹp */
+    padding: 0 5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center !important;
+}
+
+/* 3. Tinh chỉnh Typography: Slate Blue & Uppercase */
+.trust-badge-single-product .icon-box-text h6 {
+display: block !important;
+    text-align: center !important;
+    
+    /* Typography tinh tế */
+    font-size: 11px !important; /* Tăng nhẹ lên 11px để sang và dễ đọc hơn 10px */
+    line-height: 1.3 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: #3e4c57 !important;
+    font-weight: 700 !important;
+
+    /* CHIÊU THỨC QUAN TRỌNG: Tạo khoảng trống cố định cho 2 dòng */
+    min-height: 2.6em !important; 
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2; /* Giới hạn tối đa 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 4. Tinh chỉnh Icon: Nét mảnh và đồng bộ */
+.trust-badge-single-product .icon-box-img {
+width: 35px !important;
+    height: 35px !important;
+    margin-bottom: 12px !important;
+    opacity: 0.9 !important;
+}
+
+/* Hiệu ứng Hover nhẹ nhàng */
+.row.trust-badge-single-product .col:hover .icon-box-img {
+    opacity: 1 !important;
+    transform: translateY(-2px) !important;
+}
+/*=============================*/
+
+/* === ACCORDION SINGLE PRODUCT PAGE === */
+
+
+/* 2. Tiêu đề Accordion (Description, Additional Info) */
+.product-page-accordian .accordion .accordion-item .accordion-title {
+
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ chuẩn Luxury */
+    font-weight: 700 !important;
+    font-size: 0.9em !important;
+    background-color: transparent !important;
+}
+
+/* Biểu tượng mũi tên đóng/mở tinh tế */
+.product-page-accordian .accordion .accordion-item i.icon-angle-down {
+    font-size: 0.9em !important;
+    opacity: 1 !important;
+	  transition: transform 0.3s ease !important; /* Tạo hiệu ứng xoay mượt mà */
+}
+
+/* 3. Nội dung bên trong khi mở Accordion */
+.product-page-accordian .accordion .accordion-item .accordion-inner {
+    padding: 10px 0 30px 0 !important;
+    line-height: 1.8 !important;
+    font-size: 0.95em !important;
+    opacity: 0.9 !important;
+}
+
+/* 4. Tinh chỉnh riêng cho bảng Additional Information (nếu hiện ra) */
+.shop_attributes th {
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    font-size: 0.8em !important;
+    color: #3e4c57 !important;
+    width: 150px !important;
+    border-top: none !important;
+}
+
+.shop_attributes td {
+    font-style: normal !important;
+    color: #3e4c57 !important;
+    border-top: none !important;
+}
+
+/*============================*/
+
+/* --- LEAVE A REVIEW: SINGLE PRODUCT --- */
+
+/* 1. Ẩn văn bản cũ "Leave a Comment" */
+.single-product #toggle-comment-btn {
+    font-size: 0 !important; /* Ẩn chữ gốc */
+    background-color: transparent !important;
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+    padding: 15px 20px !important;
+    text-align: center;
+    width: auto;
+	  margin-bottom: 10px !important;
+}
+
+/* 2. Chèn văn bản mới "LEAVE A REVIEW" */
+.single-product #toggle-comment-btn::after {
+    content: "LEAVE A REVIEW" !important;
+    font-size: 18px;
+    font-weight: 700;
+	  text-transform: uppercase !important;
+	  letter-spacing: 0.12em !important; /* Giãn chữ chuẩn Luxury */
+    text-align: center !important;
+    cursor: pointer;
+	  background-color: transparent !important;
+    transition: all 0.3s;
+	  
+    
+    /* Căn giữa nội dung */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    /* Đảm bảo luôn nổi lên trên */
+    position: relative;
+    z-index: 10;;
+}
+
+/* 3. Giữ lại icon mũi tên (nếu có) */
+.single-product #toggle-comment-btn i,
+.single-product #toggle-comment-btn .icon-angle-down {
+    font-size: 14px !important;
+    margin-left: 10px !important;
+}
+
+/* Hiệu ứng Hover chuyên nghiệp */
+.single-product #toggle-comment-btn:hover {
+    border-color: #999 !important; /* Đổi viền sang màu Cam khi hover */
+}
+
+/* Tìm đến element chứa chữ cũ và làm nó trong suốt */
+#review_form_wrapper .comment-reply-title,
+#reviews .comment-reply-title {
+    font-size: 16px !important; /* Hiện chữ mới */
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    font-weight: 700 !important;
+}
+
+
+/* ========================== */
+
+/* === Breadcrumbs Single Product Page (Mobile/Tablet) === */
+@media (max-width: 1024px) {
+    #breadcrumbs {
+    line-height: 1.8 !important;
+    display: block !important;
+    margin-bottom: 15px !important;
+    white-space: normal !important;
+ }
+	
+    #breadcrumbs span, #breadcrumbs a {
+    line-height: 1.8 !important; 
+ }
+}
+/* =========================== */
+
+
+/* =========================== */
+/* == NEWSLETTER PETPOSTURE == */
+/* =========================== */
+
+/* --- Desktop Layout --- */
+.newsletter-subcribe {
+    background-color: #ffffff !important;
+    padding: 20px 0 !important;
+    border-top: 1px solid rgba(0,0,0,0.05); /* Đường phân cách siêu mờ */
+}
+
+/* 2. Cột trái: Nội dung chữ */
+.petposture-newsletter-content {
+	margin-top: 10px !important;
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+.petposture-newsletter-content h2 {
+    color: #3e4c57 !important; /* Màu xanh Slate đặc trưng */
+    text-transform: uppercase !important;
+    letter-spacing: 0.14em !important;
+    font-size: 2.2em !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.petposture-newsletter-content h3 {
+    color: #666 !important;
+    font-size: 1.1em !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* 3. Cột phải: Form Flex */
+.pet-newsletter-flex {
+    display: flex !important;
+	  align-items: flex-end !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    position: relative !important;
+		padding-left: 15px !important;
+	padding-right: 15px !important;
+		padding-top: 10px !important;
+		padding-bottom: 20px !important;
+}	
+
+/* Input & Wrapper */
+.pet-newsletter-flex .pet-input-wrap {
+    flex-grow: 1 !important; /* Để ô input chiếm hết không gian còn lại */
+    width: auto !important;
+    margin: 0 !important;
+}
+
+
+.newsletter-subcribe .pet-newsletter-flex input[type="email"] {
+    width: 100% !important; 
+    height: 52px !important; 
+    margin: 0 !important;
+    border: 1px solid #ddd !important; 
+    /* Fix lệch */
+    box-sizing: border-box !important; 
+    box-shadow: none !important; 
+    line-height: normal !important; 
+    padding: 0 15px !important;
+	flex-grow: 1 !important;
+}
+
+/* 1. Xóa bỏ đường viền mặc định xấu xí của trình duyệt */
+.newsletter-subcribe input[type="email"]:focus {
+    outline: none !important;
+    box-shadow: none !important; /* Xóa bóng đổ mặc định */
+}
+
+
+/* Đổi màu viền khi bấm vào nhập */
+.newsletter-subcribe .pet-newsletter-flex input[type="email"]:focus {
+border-color: rgba(62, 76, 87, 0.4) !important; /* Viền đậm hơn một chút để báo hiệu */
+    background-color: #ffffff !important; /* Nền trắng tinh khiết khi gõ chữ */
+    transition: all 0.3s ease;
+}
+
+.newsletter-subcribe input[type="email"]:focus::placeholder {
+    opacity: 0.3; /* Làm mờ chữ gợi ý để khách tập trung vào nội dung mình gõ */
+    transition: opacity 0.3s ease;
+}
+
+/* Button Subscribe (Cam) */
+.newsletter-subcribe .pet-newsletter-flex input[type="submit"] {
+    background-color: #DF8448 !important; 
+    border: 1px solid #df8448 !important; /* Viền cùng màu để khớp input */ 
+    height: 52px !important;
+    padding: 0 35px !important;
+    margin: 0 !important; 
+    cursor: pointer;
+
+	/* Typography */
+    text-transform: uppercase !important;
+    letter-spacing: 0.22em !important; /* Đồng bộ SEARCH */
+    font-weight: 700 !important; 
+    font-size: 13px !important;
+	transition: all 0.3s ease !important;
+
+}
+
+/* Hiệu ứng Hover tinh tế */
+.newsletter-section .button:hover {
+    letter-spacing: 0.35em !important; /* Chữ giãn thêm một chút khi khách đưa chuột vào */
+    background-color: #c97135 !important; /* Màu cam đậm hơn một chút khi di chuột */
+    opacity: 0.7;
+}
+
+/* --- Fix khoảng cách reCAPTCHA --- */
+.newsletter-subcribe .wpcf7 form br, .wpcf7 form p:empty { display: none !important; }
+
+.newsletter-subcribe .pet-newsletter-flex + p,
+.wpcf7 form p {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+    line-height: 1.3 !important;
+}
+
+.newsletter-subcribe .wpcf7 .pet-recaptcha-text p {
+	margin-top: 0 !important;
+	color: #999 !important;
+	font-size: 11px !important;
+	letter-spacing: 0.05em;
+}
+
+.wpcf7 .pet-recaptcha-text a {	
+	color: #999 !important;
+}
+
+.wpcf7 form br, .wpcf7 form p:empty { 
+    display: none !important; 
+}
+
+/* --- Responsive (Mobile & Tablet < 850px) --- */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+	.pet-newsletter-flex {
+		padding-top: 10px !important
+	}
+}
+
+
+@media screen and (max-width: 767px) {
+	.newsletter-subcribe {
+		padding-top: 0 !important;
+	}
+
+    /* Full width cho Input & Button */
+    .pet-newsletter-flex .pet-input-wrap, 
+    .pet-newsletter-flex .pet-submit-wrap,
+    .pet-newsletter-flex input[type="email"],
+    .pet-newsletter-flex input[type="submit"] {
+        width: 100% !important;
+        max-width: 100% !important;
+				margin-bottom: 8px !important;
+	}
+
+    /* Reset padding container */
+    .wpcf7 {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* =========================== */
+/* === 3. STYLE THÔNG BÁO THÀNH CÔNG & LỖI (FIX FINAL) === */
+/* =========================== */
+
+/* --- A. THÔNG BÁO LỖI (ĐỎ) --- */
+
+/* 1. Thiết lập Form để chứa thông báo lỗi */
+.wpcf7 form {
+    position: relative !important;
+    padding-bottom: 0 !important;
+    transition: padding-bottom 0.3s ease-in-out;
+}
+
+/* Khi có lỗi, mở rộng đáy form */
+.wpcf7 form.invalid {
+    padding-bottom: -10px !important; /* Đủ chỗ cho dòng lỗi */
+
+}
+
+/* 2. Reset khung bao input */
+.wpcf7-form-control-wrap { 
+    position: static !important; 
+}
+
+/* 3. Định vị dòng lỗi xuống đáy */
+span.wpcf7-not-valid-tip {
+    position: absolute !important;
+    bottom: -60px !important; /* Nằm ngay dưới cùng */
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 10 !important;
+    
+    /* Style */
+    display: flex !important;
+    align-items: center !important;
+    color: #333 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+		padding-left: 15px !important;
+    margin: 0 !important;
+}
+
+/* Icon X đỏ */
+span.wpcf7-not-valid-tip::before {
+    content: "\00d7" !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 20px;
+    background-color: #ff4444;
+    color: white;
+    border-radius: 4px;
+		padding-bottom: 3px;
+    margin-right: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1; /* Sửa lỗi typo 0.7 */
+    flex-shrink: 0;
+}
+
+
+/* Ẩn các phần thừa */
+span.wpcf7-not-valid-tip::after { display: none !important; }
+.wpcf7-not-valid { border-color: #ff4444 !important; }
+
+/* Ẩn hộp lỗi vàng chung chung */
+.wpcf7 form.invalid .wpcf7-response-output,
+.wpcf7 form.unaccepted .wpcf7-response-output {
+    display: none !important;
+}
+
+/* =========================== */
+/* === TỔNG HỢP: STYLE CAM + HIỆN 10 GIÂY RỒI TẮT === */
+/* =========================== */
+
+
+/* --- 1. KEYFRAMES (GIỮ NGUYÊN) --- */
+/* A. Thông Báo: Hiện ngay (0%) -> Giữ nguyên (99%) -> Tắt (100%) */
+/* Desktop */
+@keyframes msgStatic10s_Desktop {
+    0%   { 
+			opacity: 1; 
+			visibility: visible; 
+			max-height: 100px; 
+			padding: 15px 15px 15px 15px; 
+			border-width: 1px; 
+	}
+    99%  { 
+			opacity: 1; 
+			visibility: visible; 
+			max-height: 100px; 
+			padding: 15px 15px 15px 15px; 
+			border-width: 1px; 
+	}
+    100% { 
+			opacity: 0; 
+			visibility: hidden; 
+			max-height: 0; 
+			padding: 0; 
+			border-width: 0; 
+	}
+}
+/* Mobile */
+@keyframes msgStatic10s_Mobile {
+    0%   { 
+			opacity: 1; 
+			visibility: visible; 
+			max-height: 100px; 
+			padding: 15px; 
+			border-width: 1px; }
+	
+    99%  { 
+			opacity: 1; 
+			visibility: visible; 
+			max-height: 100px; 
+			padding: 15px; 
+			border-width: 1px; }
+    100% { 
+			opacity: 0; 
+			visibility: hidden; 
+			max-height: 0; 
+			padding: 0; 
+			border-width: 0; }
+}
+
+/* B. Form Ẩn: Ẩn ngay (0%) -> Giữ nguyên (99%) -> Hiện lại (100%) */
+@keyframes formStatic10s {
+    0%   { 
+			opacity: 0; 
+			visibility: hidden; 
+			max-height: 0; 
+			margin: 0; 
+			pointer-events: none; 
+	}
+    99%  { 
+			opacity: 0; 
+			visibility: hidden; 
+			max-height: 0; 
+			margin: 0; 
+			pointer-events: none; 
+	}
+    100% { 
+			opacity: 1; 
+			visibility: visible; 
+			max-height: 300px; 
+			margin-bottom: 0; 
+			pointer-events: auto; 
+	}
+}
+
+
+/* --- 3. TRẠNG THÁI GỬI THÀNH CÔNG --- */
+
+/* A. ẨN FORM + ẨN CHỮ NHỎ (Target rời từng cái) */
+html body .wpcf7 form.sent .pet-newsletter-flex,
+html body .wpcf7 form.sent .pet-recaptcha-text {
+    overflow: hidden !important;
+    /* Ẩn đi trong 10 giây */
+    animation: formStatic10s 10s step-end forwards !important; 
+}
+
+/* B. Hiện Thông Báo (Cam + 10s) */
+html body .wpcf7 form.sent .wpcf7-response-output {
+    position: static !important;
+    margin-top: 15px !important;
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    
+    /* Style Cam */
+    background-color: #fff8f6 !important; 
+    border: 1px solid #eecbc0 !important;
+    color: #d26e4b !important;
+    
+    /* Căn giữa */
+    display: flex !important;         
+    align-items: center !important; 
+    justify-content: center !important;
+    text-align: center !important;     
+    font-size: 16px !important;       
+    font-weight: 600 !important;
+    
+    /* Animation Desktop Mặc định */
+    overflow: hidden !important;
+    animation: msgStatic10s_Desktop 10s linear forwards !important;
+}
+
+/* Icon Dấu Tích */
+html body .wpcf7 form.sent .wpcf7-response-output::before {
+    content: "\2713"; 
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    width: 24px; height: 24px;
+    background: #d26e4b !important; 
+    color: #fff !important;
+    border-radius: 50%; 
+    margin-right: 12px; 
+    font-weight: 900; 
+    flex-shrink: 0; 
+    font-size: 13px;
+}
+
+/* --- 4. RESPONSIVE MOBILE & TABLET (< 850px) --- */
+@media screen and (max-width: 1023px) {
+    /* Layout dọc */
+    .pet-newsletter-flex { 
+    flex-direction: column !important; 
+    align-items: stretch !important; 
+    padding-right: 15px !important;
+ }
+    .pet-newsletter-flex .pet-input-wrap, .pet-newsletter-flex input[type="submit"] { 
+    width: 100% !important; 
+ }
+
+    .wpcf7 { 
+    padding: 0 !important;
+    margin: 0 !important; 
+ }
+    
+    /* Animation Mobile (Padding 15px) */
+    html body .wpcf7 form.sent .wpcf7-response-output {
+    animation: msgStatic10s_Mobile 10s linear forwards !important;
+ }
+}
+	
+/* ========================== */
+
+/* Track Your Order */
+.check-order-status h2 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 500 !important;
+    position: relative;
+    padding-bottom: 10px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Thêm gạch cam "chữ ký" dưới các tiêu đề */
+.check-order-status h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background-color: #df8448 !important;
+}
+
+.woocommerce-form-track-order {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.woocommerce-form-track-order p {
+    letter-spacing: 0.02em;
+}
+
+.woocommerce-form-track-order p.form-row {
+    flex: 1;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+}
+
+.woocommerce-form-track-order label {
+	color: #3e4c57 !important;
+}
+
+.woocommerce-form-track-order input[type="text"],
+.woocommerce-form-track-order input[type="email"] {
+    width: 100% !important; 
+    box-sizing: border-box;
+    margin-bottom: 0 !important;
+}
+
+
+.woocommerce-form-track-order p.form-row:last-of-type {
+    flex: 0 0 auto;
+    text-align: left;
+}
+.woocommerce-form-track-order button {
+    background-color: #DF8448 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 0px 20px !important;
+    font-weight: 700 !important;
+    transition: background-color 0.3s;
+    width: auto;
+    display: inline-block;
+    margin-bottom: 0;
+	  letter-spacing: 0.15em !important;
+}
+.woocommerce-form-track-order button:hover {
+    background-color: #C9733C !important;
+    color: #FFFFFF !important;
+}
+
+/* --- Tùy chỉnh trang Track Order trên Mobile --- */
+@media (max-width: 767px) {
+    /* 1. Biến Form thành dạng cột dọc (Column) */
+    .track_order {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+
+    /* 2. Ép tất cả các dòng (Order ID, Email, Button) full 100% */
+    .track_order .form-row {
+        width: 100% !important;
+        float: none !important;
+        margin: 0 0 15px 0 !important; /* Tạo khoảng cách dưới mỗi ô */
+        display: block !important;
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* 3. Đảm bảo Label (Tiêu đề) nằm riêng một dòng */
+    .track_order label {
+        display: block !important;
+        width: 100% !important;
+        margin-bottom: 5px !important;
+        text-align: left !important;
+    }
+
+    /* 4. Đảm bảo Ô nhập (Input) full chiều rộng */
+    .track_order input.input-text {
+        width: 100% !important;
+        height: 45px !important; /* Tăng chiều cao cho dễ bấm */
+    }
+
+    /* 5. Nút Track full chiều rộng */
+    .track_order button.button {
+        width: 100% !important;
+        display: block !important;
+    }
+}
+/*============================*/
+/* --- MY ACCOUNT: LOGIN & REGISTER PRESTIGE --- */
+
+/* 1. Tiêu đề chính: Thu nhỏ khung để căn giữa khối */
+.woocommerce-account .my-account-header h1 {
+    display: table !important; /* Ép khung chỉ rộng bằng chữ "MY ACCOUNT" */
+    margin: 0 auto 40px auto !important; /* Căn giữa toàn bộ khối tiêu đề */
+    text-align: center !important;
+    position: relative !important;
+    padding-bottom: 15px !important; /* Khoảng cách từ chữ xuống đường kẻ */
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important;
+    color: #3e4c57 !important;
+    font-weight: 700 !important;
+    border: none !important;
+}
+
+/* 2. Đường kẻ cam: Kỹ thuật căn giữa tuyệt đối */
+.woocommerce-account .my-account-header h1::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    
+    /* KỸ THUẬT QUAN TRỌNG ĐỂ CĂN GIỮA DÙ THÔNG SỐ WIDTH LÀ BAO NHIÊU */
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    
+    width: 40px !important; /* Độ dài đường kẻ cam của bạn */
+    height: 2px !important;
+    background-color: #df8448 !important;
+    display: block !important;
+}
+
+/* 1. Tiêu đề Login & Register: In hoa + Chữ ký cam */
+.woocommerce-account .my-account h2 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    color: #3e4c57 !important;
+    font-size: 1.4em !important;
+    font-weight: 700 !important;
+    position: relative;
+    padding-bottom: 15px !important;
+    margin-bottom: 25px !important;
+    border-bottom: none !important;
+}
+
+.woocommerce-account .my-account h2::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 40px !important;
+    height: 2px !important;
+    background-color: #df8448 !important; /* Cam signature */
+}
+
+/* 2. Tinh chỉnh Label & Input: Thanh thoát */
+.woocommerce-account label {
+    text-transform: uppercase !important;
+    font-size: 0.8em !important;
+    letter-spacing: 0.1em !important;
+    color: #3e4c57 !important;
+    margin-bottom: 8px !important;
+    display: block;
+}
+
+.woocommerce-account input.input-text {
+    border: none !important;
+    border-bottom: 1px solid rgba(62, 76, 87, 0.2) !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Đổi màu viền khi bấm vào nhập */
+.woocommerce-account .my-account input.input-text:focus {
+    border-color: #999 !important;
+}
+
+/* 3. Nút bấm LOG IN & REGISTER: Đẳng cấp */
+.woocommerce-account .woocommerce-button,
+.woocommerce-account .woocommerce-Button {
+    background-color: #df8448 !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    padding: 5px 20px !important;
+    transition: all 0.3s ease !important;
+}
+
+.woocommerce-account .button:hover {
+    background-color: #c6713a !important;
+    transform: translateY(-2px);
+}
+
+/* --- MY ACCOUNT: PRESTIGE DASHBOARD REFINEMENT --- */
+
+/* 1. Tiêu đề chính kèm chữ ký cam */
+.page-id-13.logged-in .my-account-header h1 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important; /* Giãn chữ chuẩn Luxury */
+    color: #3e4c57 !important; /* Màu Slate Blue đặc trưng */
+    position: relative !important;
+    padding-bottom: 20px !important;
+    border: none !important;
+    font-weight: 700 !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.page-id-13.logged-in .my-account-header h1::after {
+    left: 0 !important;
+    right: auto !important; /* XÓA RIGHT ĐỂ VỀ BÊN TRÁI */
+    margin-left: 0 !important;
+    margin-right: auto !important;
+	margin-bottom: 10px !important;
+}
+
+.page-id-13.logged-in .my-account-header small {
+	font-weight: 700 !important;
+}
+
+/* 2. Sidebar Navigation: Editorial Style */
+.woocommerce-MyAccount-navigation ul {
+    border-top: 1px solid rgba(62, 76, 87, 0.05) !important;
+}
+
+.woocommerce-MyAccount-navigation ul li a {
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    font-weight: 600 !important;
+    font-size: 0.85em !important;
+    color: #3e4c57 !important;
+    padding: 18px 0 !important;
+    border-bottom: 1px solid rgba(62, 76, 87, 0.05) !important;
+    transition: all 0.3s ease !important;
+    display: block !important;
+}
+
+/* Hiệu ứng mục đang chọn hoặc Hover */
+.woocommerce-MyAccount-navigation ul li.is-active a,
+.woocommerce-MyAccount-navigation ul li a:hover {
+    color: #df8448 !important;
+    padding-left: 10px !important; /* Nhích nhẹ tạo sự tinh tế */
+}
+
+/* 3. Tối ưu các ô Quick Links & Dashboard Boxes */
+.woocommerce-MyAccount-content .link-box, 
+.woocommerce-MyAccount-content .box,
+.woocommerce-MyAccount-content .dashboard-links a {
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+    transition: all 0.3s ease !important;
+    background: #fff !important;
+}
+
+.woocommerce-MyAccount-content .dashboard-links a:hover {
+	color: #df8448 !important;
+}
+
+.woocommerce-MyAccount-content .link-box:hover, 
+.woocommerce-MyAccount-content .box:hover {
+    border-color: #df8448 !important;
+    box-shadow: 0 8px 20px rgba(223, 132, 72, 0.08) !important;
+}
+
+/* 4. Tinh chỉnh Typography nội dung Dashboard */
+.woocommerce-MyAccount-content p {
+    color: #3e4c57 !important;
+    line-height: 1.8 !important;
+}
+
+.woocommerce-MyAccount-content p strong {
+    color: #3e4c57 !important;
+    font-weight: 700 !important;
+}
+
+/* Ẩn link download */
+.woocommerce-MyAccount-navigation-link--downloads { 
+    display: none !important; 
+}
+
+@media (max-width: 1023px) {
+	.page-id-13.logged-in .my-account-header h1 {
+    display: table !important; /* Ép khung chỉ rộng bằng chữ "MY ACCOUNT" */
+    margin: 0 auto 10px auto !important; /* Căn giữa toàn bộ khối tiêu đề */
+    text-align: center !important;
+    position: relative !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important;
+    color: #3e4c57 !important;
+    font-weight: 700 !important;
+    border: none !important;
+ }
+
+.page-id-13.logged-in .my-account-header h1::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    
+    /* KỸ THUẬT QUAN TRỌNG ĐỂ CĂN GIỮA DÙ THÔNG SỐ WIDTH LÀ BAO NHIÊU */
+    left: 0 !important;
+    right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-bottom: 5px !important;
+    width: 40px !important; /* Độ dài đường kẻ cam của bạn */
+    height: 2px !important;
+    background-color: #df8448 !important;
+    display: block !important;
+ }
+}
+	
+/*============================*/
+
+/* --- Footer Menu Mobile --- */
+@media (max-width: 767px) {
+    ul#menu-absolute-footer-menu { padding-top: 5px; }
+    li#menu-item-1290, li#menu-item-1289, 
+    li#menu-item-1295, li#menu-item-1294 { padding-bottom: 10px; }
+    
+    /* Footer LP căn giữa */
+    .lp-footer { text-align: center; }
+}
+
+
+
+/*===== FOOTER DESKTOP ====== */
+	/* Tối giản Social Icons ở Footer */
+#footer .social-icons a {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 50% !important;
+    width: 42px !important;
+    height: 42px !important;
+    line-height: 40px !important; /* Căn giữa icon */
+    font-size: 14px !important;
+	  padding-left: 2px !important;
+}
+
+@media (min-width: 1024px) {
+	/* Tạo đường kẻ cam ngắn hiện đại cho tiêu đề Footer */
+#footer .footer-widgets .widget .widget-title {
+    position: relative !important;
+    border-bottom: none !important; /* Xóa đường kẻ dài cũ */
+padding-bottom: 20px !important; /* Tạo khoảng trống để đường kẻ cam nằm dưới */
+    margin-bottom: 15px !important;
+    text-transform: uppercase !important;
+    font-size: 1em !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ chuẩn Luxury */
+    color: #ffffff !important;
+    display: inline-block !important; /* Để đường kẻ chỉ dài bằng chữ */
+}
+
+#footer .footer-widgets .widget .widget-title:after {
+    content: "";
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 45px !important; /* Độ dài đường kẻ - bạn có thể chỉnh thông số này */
+    height: 3px !important; /* Độ dày đường kẻ */
+    background-color: #df8448 !important; /* Màu cam PetPosture */
+ }
+.footer-widgets .social-icons {   
+		margin-left: 20px !important;
+    text-align: left !important;
+		
+	}
+/* 3. Tối ưu nội dung Footer */
+.textwidget p, .textwidget li a {
+    color: rgba(255, 255, 255, 0.7) !important; /* Trắng mờ tinh tế */
+    font-size: 0.95em !important;
+    line-height: 1.8 !important;
+    text-decoration: none !important;
+ }
+
+#footer .textwidget li a:hover {
+    color: #df8448 !important; /* Hover sang cam thương hiệu */
+ }
+	
+#footer .absolute-footer {
+    padding: 20px 0 0 0 !important;
+}
+
+#footer .absolute-footer li a:hover {
+    color: #df8448 !important; /* Hover sang cam thương hiệu */
+ }	
+}
+
+/*============================*/
+/* Footer Tablet 2 cột */
+@media (min-width: 551px) and (max-width: 1023px) {
+   /* 1. LOẠI BỎ ĐƯỜNG KẺ XÁM NGĂN CÁCH (DIVIDER) */
+    .footer-widgets .widget,
+    .footer-widgets > .row > .col {
+        border: none !important; /* Xóa bỏ mọi đường viền mặc định giữa các cột/hàng */
+        box-shadow: none !important; /* Đề phòng trường hợp divider là shadow */
+    }
+
+    /* 2. SỬA VỊ TRÍ ĐƯỜNG KẺ CAM VÀ TIÊU ĐỀ */
+    
+    /* Căn chỉnh lại container tiêu đề */
+    .footer-widgets .widget .widget-title {
+        position: relative !important;
+        /* Giảm padding đáy để kéo đường kẻ cam lên gần chữ hơn */
+        padding-bottom: 15px !important; 
+        /* Tạo khoảng cách giữa tiêu đề và nội dung bên dưới nó */
+        margin-bottom: 25px !important; 
+        border-bottom: none !important;
+			text-transform:uppercase !important;
+    }
+
+    /* Định vị lại đường kẻ cam mảnh 1px */
+    .footer-widgets .widget .widget-title::before {
+        content: "";
+        position: absolute;
+        /* Đặt sát đáy của container tiêu đề (đã giảm padding ở trên) */
+        bottom: 0; 
+        left: 0;
+        width: 35px; /* Chiều dài đường kẻ */
+        height: 1px; /* Độ mảnh sang trọng */
+        background-color: #df8448 !important; /* Màu cam thương hiệu */
+    }
+
+    /* Đảm bảo các cột có khoảng cách hợp lý */
+    .footer-widgets > .row > .col {
+        padding-bottom: 40px !important; /* Khoảng cách giữa hàng trên và hàng dưới */
+    }
+	/* 1. Ép 2 cột và loại bỏ mọi đường kẻ xám (divider) mặc định */
+    .footer-widgets .row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+
+    .footer-widgets .col {
+        width: 50% !important; /* Chia 2 cột */
+        max-width: 50% !important;
+        flex-basis: 50% !important;
+        border: none !important; /* Xóa divider xám giữa các cột */
+        padding-bottom: 40px !important; /* Khoảng cách giữa các hàng */
+    }
+
+    .footer-widgets .widget {
+        border: none !important; /* Xóa divider xám mặc định của widget */
+        margin-bottom: 0 !important;
+    }
+
+    /* 2. Style Tiêu đề: In hoa, thanh mảnh và sang trọng */
+    .footer-widgets .widget .widget-title {
+        position: relative !important;
+        display: block !important;
+        padding-bottom: 20px !important; /* Tạo khoảng trống cho đường kẻ cam */
+        margin-bottom: 20px !important;
+        border: none !important; /* Đảm bảo không còn gạch chân mặc định nào khác */
+        
+        font-size: 1em !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.12em !important; /* Giãn chữ đúng chất Luxury */
+        text-transform: uppercase !important;
+        color: #ffffff !important;
+    }
+
+    /* 3. Vị trí chính xác của ĐƯỜNG KẺ CAM (1px mảnh) */
+    .footer-widgets .widget .widget-title::before {
+        content: "";
+        position: absolute;
+        bottom: 8px; /* Đưa đường kẻ lên sát chân chữ hơn */
+        left: 0;
+        width: 35px; /* Chiều dài ngắn tinh tế */
+        height: 1px; /* Độ mảnh 1px sang trọng */
+        background-color: #df8448 !important; /* Màu cam PetPosture */
+    }
+
+    /* 4. Ẩn dấu cộng (+) vì Tablet hiện nội dung đầy đủ */
+    .footer-widgets .widget .widget-title::after {
+        display: none !important;
+    }
+
+    /* 5. Tối ưu nội dung con: Độ mờ 70% và hiện đầy đủ */
+    .footer-widgets .widget > *:not(.widget-title) {
+        opacity: 0.7 !important; /* Tạo chiều sâu thị giác */
+        line-height: 1.8 !important;
+        font-size: 0.95em !important;
+    }
+	.footer-widgets .social-icons {
+		text-align: left !important;
+		padding-left: 50px !important;
+		padding-right: 35px !important;
+	}
+ }
+
+
+
+
+/* --- FOOTER ACCORDION MOBILE --- */
+@media (max-width: 550px) {
+	  .footer-2 {
+		    padding-top: 0!important; 
+	}/* Xóa khoảng cách phía trên */
+/* 1. Ẩn nội dung widget mặc định */
+    .footer-widgets .widget > *:not(.widget-title) {
+        display: none;
+    }
+
+    /* 2. Style Tiêu đề: Tối giản và thanh lịch */
+    .footer-widgets .widget .widget-title {
+        cursor: pointer;
+        position: relative !important;
+        padding: 28px 0 !important; /* Tăng cực đại khoảng trắng để tạo sự sang trọng */
+        margin-bottom: 0 !important;
+        /* Đường kẻ phân cách siêu mảnh, gần như vô hình */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important; 
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        
+        /* Typography cao cấp */
+        font-size: 1em !important;
+        font-weight: 400 !important; /* Chữ mảnh hơn sẽ sang hơn */
+        letter-spacing: 0.12em !important; /* Tăng khoảng cách chữ (Tracking) */
+        text-transform: uppercase !important;
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* 3. Đường kẻ cam: Tinh tế như một sợi chỉ */
+    .footer-widgets .widget .widget-title::before {
+        content: "";
+        position: absolute;
+        bottom: 18px; 
+        left: 0;
+        width: 25px; /* Ngắn lại */
+        height: 1px; /* Mảnh như sợi chỉ */
+        background-color: #df8448 !important; 
+        opacity: 0.8;
+    }
+
+    /* 4. Dấu cộng: Thanh mảnh và tối giản */
+    .footer-widgets .widget .widget-title::after {
+        content: '\002B'; /* Unicode dấu cộng mảnh */
+        color: #df8448 !important;
+        font-weight: 500 !important;
+        font-size: 20px !important;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    /* 5. Trạng thái khi mở (Active) */
+    .footer-widgets .widget .widget-title.active {
+        color: #df8448 !important;
+    }
+    
+    .footer-widgets .widget .widget-title.active::after {
+        content: '\2212' !important; /* Unicode dấu trừ mảnh */
+        transform: rotate(180deg);
+    }
+
+    .footer-widgets .widget {
+        margin-bottom: 0 !important;
+    }
+/* Trạng thái mặc định: Dấu cộng màu trắng mờ theo chữ */
+    .footer-widgets .widget .widget-title::after {
+        content: '\002B';
+        color: rgba(255, 255, 255, 0.6) !important; /* Màu trắng mờ tinh tế */
+        font-weight: 500 !important;
+        font-size: 20px !important;
+        transition: all 0.4s ease !important;
+    }
+
+    /* Trạng thái ACTIVE: Cả chữ và dấu đều chuyển sang cam PetPosture */
+    .footer-widgets .widget .widget-title.active {
+        color: #df8448 !important;
+    }
+
+    .footer-widgets .widget .widget-title.active::after {
+        content: '\2212' !important; /* Dấu trừ mảnh */
+        color: #df8448 !important; /* Đồng bộ màu cam với chữ */
+        transform: rotate(180deg);
+    }
+	/* Áp dụng độ mờ cho tất cả nội dung bên dưới tiêu đề */
+    .footer-widgets .widget > *:not(.widget-title) {
+        opacity: 0.7 !important; /* Độ mờ 70% tạo sự sang trọng và chiều sâu */
+        font-size: 1em !important; /* Nhỏ hơn một chút để phân cấp rõ hơn */
+        line-height: 1.8 !important; /* Tăng khoảng cách dòng để dễ đọc */
+        transition: opacity 0.3s ease !important;
+    }
+
+    /* Khi khách hàng rê tay vào (Hover), mục đó sẽ sáng rõ lên */
+    .footer-widgets .widget > *:not(.widget-title) a:hover {
+        opacity: 1 !important;
+        color: #df8448 !important; /* Chuyển sang cam khi tương tác */
+    }
+	
+}
+
+/* =========================== */
+/* --- GIAO DIỆN BLOG --- */
+
+.page-id-2428 .row .section {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+/* 1. Ép danh sách bài viết thành hàng ngang (Ảnh trái - Chữ phải) */
+.magazine-list-main .box,
+.magazine-list-sidebar .box {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    margin-bottom: 20px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 1px dashed #e1e1e1 !important; /* Thêm đường kẻ mờ ngăn cách */
+}
+
+/* 2. Cố định chiều rộng ảnh (35%) */
+.magazine-list-main .box-image,
+.magazine-list-sidebar .box-image {
+    width: 35% !important;
+    min-width: 35% !important; /* Không cho ảnh bị co lại */
+    margin-bottom: 0 !important;
+    padding-right: 20px !important; /* Khoảng cách giữa ảnh và chữ */
+}
+
+/* 3. Phần chữ chiếm phần còn lại (65%) */
+.magazine-list-main .box-text,
+.magazine-list-sidebar .box-text {
+    width: 65% !important;
+    padding: 0 !important;
+    text-align: left !important;
+}
+
+/* 4. Chỉnh tiêu đề bài viết gọn đẹp */
+.magazine-list-main .entry-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+    line-height: 1.3 !important;
+}
+
+/* 5. Chỉnh đoạn trích dẫn (Excerpt) */
+.magazine-list-main .from_the_blog_excerpt {
+    font-size: 14px !important;
+    color: #666 !important;
+    display: block !important; /* Đảm bảo hiện ra */
+    margin-top: 5px !important;
+}
+
+/* 6. Ẩn bớt mấy cái ngày tháng thừa trong Sidebar cho gọn */
+.magazine-list-sidebar .post-meta {
+    display: none !important;
+}
+.magazine-list-sidebar .entry-title {
+    font-size: 14px !important; /* Chữ sidebar nhỏ hơn chút */
+}
+
+/* =========================== */
+
+/*========= BLOG PAGE =========*/
+.petposture-blog h2 {
+    color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+	  position: relative;
+    display: block;
+}
+
+.petposture-blog h2::after {
+    content: "";
+    display: block;
+    width: 40px !important; /* Độ dài ngắn tinh tế */
+    height: 2px !important; /* Độ dày mảnh */
+    background-color: #df8448 !important; /* Cam PetPosture */
+    margin-top: 10px !important;
+    margin-left: 0 !important; /* Căn trái đồng bộ với FAQ */
+}
+
+/* Đưa Form về dạng cột */
+.petposture-blog .widget_search .searchform {
+    display: flex !important;
+    flex-direction: column !important;
+    padding-bottom: 20px !important;
+}
+
+/* Ô nhập Email (Input) */
+.petposture-blog input[type=search] {
+    margin-bottom: 15px !important;
+    height: 45px !important;         /* Độ cao chuẩn */
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    color: #333 !important;
+    border: 1px solid rgba(62, 76, 87, 0.15) !important; /* Viền mỏng đồng bộ */
+    box-shadow: none !important;
+}
+
+/* Đổi màu viền khi bấm vào nhập */
+.petposture-blog input[type=search]:focus {
+    border-color: #999 !important;
+}
+
+/* 1. Xóa bỏ đường viền mặc định xấu xí của trình duyệt */
+.petposture-blog input[type=search]:focus {
+    outline: none !important;
+    box-shadow: none !important; /* Xóa bóng đổ mặc định */
+}
+
+/* 2. Hiệu ứng Focus tinh tế: Chỉ thay đổi màu viền và nền nhẹ */
+.petposture-blog input[type=search]:focus {
+    border-color: rgba(62, 76, 87, 0.4) !important; /* Viền đậm hơn một chút để báo hiệu */
+    background-color: #ffffff !important; /* Nền trắng tinh khiết khi gõ chữ */
+    transition: all 0.3s ease;
+}
+
+/* 3. Hiệu ứng cho Placeholder (Chữ gợi ý) khi focus */
+.petposture-blog input[type=search]:focus::placeholder {
+    opacity: 0.3; /* Làm mờ chữ gợi ý để khách tập trung vào nội dung mình gõ */
+    transition: opacity 0.3s ease;
+}
+
+
+.widget_search .flex-row {
+    display: block !important; /* Phá vỡ hàng ngang của Flatsome */
+}
+
+/* 1. Ẩn icon bên trong nút */
+.petposture-blog .searchform .button.icon i {
+    display: none !important;
+}
+
+/* 2. Chèn chữ "SEARCH" vào nút bấm */
+.petposture-blog .widget_search .submit-button::after {
+    content: "SEARCH" !important;
+    display: block !important;
+    visibility: visible !important;
+	
+    /* Phong cách chữ ký PetPosture */
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important; /* Giãn chữ chuẩn Luxury */
+    font-size: 0.9em !important;
+}
+
+/* 3. Tinh chỉnh lại kích thước nút cho cân đối */
+.petposture-blog .searchform .button.icon {
+    background-color: #df8448 !important; /* Cam thương hiệu */
+    min-height: 45px !important;
+    padding: 0 20px !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+}
+
+.petposture-blog .searchform .button.icon:hover {
+    background-color: #c6713a !important;
+    box-shadow: 0 4px 15px rgba(223, 132, 72, 0.2) !important;
+}
+
+/* ==== CSS Widget Title ==== */
+/* Ẩn đường gạch chân (Divider) */
+.widget .is-divider {
+    display: none !important;
+}
+
+/* Chỉnh style Title Sidebar */
+.petposture-blog .sidebar-wrapper
+.widget .widget-title {
+    color: #3e4c57 !important;
+	  font-size: 1.5em !important;      /* Cỡ chữ to hơn */
+	  text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+	  position: relative;
+	  display: block !important; /* Đảm bảo là khối để nhận khoảng cách */
+	  padding-bottom: 10px !important; /* Khoảng đệm bên trong */
+	  margin-bottom: 15px !important;  /* Thêm khoảng cách lề bên ngoài để chắc chắn đẩy nội dung xuống */
+	  height: auto !important;         /* Đảm bảo chiều cao tự động giãn */
+}
+
+.petposture-blog .sidebar-wrapper
+.widget .widget-title::after {
+    content: "";
+    display: block;
+    width: 40px !important; /* Độ dài ngắn tinh tế */
+    height: 2px !important; /* Độ dày mảnh */
+    background-color: #df8448 !important; /* Cam PetPosture */
+    margin-top: 10px !important;
+    margin-left: 0 !important; /* Căn trái đồng bộ với FAQ */
+}
+
+/* Tinh chỉnh danh sách danh mục */
+.petposture-blog .widget_categories {
+	padding-bottom: 20px !important;
+}
+
+.petposture-blog .widget_categories ul {
+    color: #3e4c57 !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Độ giãn chữ cao cấp */
+    font-weight: 600 !important;
+    font-size: 0.85em !important;
+    border-bottom: 1px solid rgba(62, 76, 87, 0.08) !important; /* Đường kẻ phân cách cực mảnh */
+    transition: all 0.3s ease !important;
+	margin-left: 10px !important;
+}
+
+.petposture-blog .widget_categories li.cat-item-77 {
+	padding-top: 0! important;
+}
+.petposture-blog .widget_categories ul li {
+    padding: 12px 0 !important; /* Khoảng cách giữa các dòng */
+    border-bottom: 1px solid rgba(62, 76, 87, 0.08) !important; /* Đường kẻ phân cách cực mảnh */
+}
+
+/* 4. Định dạng chữ của từng danh mục */
+.petposture-blog .widget_categories ul li a {
+    color: #3e4c57 !important;
+    text-decoration: none !important;
+    font-size: 0.95em !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    display: block !important;
+}
+
+/* 5. Hiệu ứng Hover sang màu cam thương hiệu */
+.petposture-blog .widget_categories ul li a:hover {
+    color: #df8448 !important;
+    padding-left: 5px !important; /* Nhích nhẹ sang phải tạo cảm giác tinh tế */
+}
+
+/* Xóa đường kẻ ở danh mục cuối cùng cho sạch sẽ */
+.petposture-blog .widget_categories ul li:last-child {
+    border-bottom: none !important;
+}
+
+/*============================*/
+
+/* Sidebar Newsletter */
+
+
+/* Xóa biểu tượng loading spinner của Contact Form 7 */
+span.wpcf7-spinner {
+    display: none !important;
+    margin: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* 2. Tiêu đề "Get 10% Off..." */
+.petposture-sidebar-form h3 {
+    font-size: 1.25em !important;
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+    line-height: 1.3 !important;
+    margin-bottom: 12px !important;
+    text-align: left !important;
+    text-transform: uppercase !important; 
+    letter-spacing: 0.15em !important; /* Giữ độ giãn cực nhỏ cho chữ thường để sắc nét */
+}
+
+/* 3. Dòng mô tả "Plus, receive..." */
+.petposture-sidebar-form p {
+    font-size: 0.95em !important;
+    color: #666 !important;
+    line-height: 1.6 !important;
+    margin-bottom: 25px !important;
+}
+
+/* 4. Ô nhập Email (Input) */
+.petposture-sidebar-form input.wpcf7-email {
+    width: 100% !important;          /* Chiếm hết chiều ngang */
+    height: 45px !important;         /* Độ cao chuẩn */
+    background-color: #ffffff !important;
+    border: 1px solid rgba(62, 76, 87, 0.15) !important;
+    padding: 0 10px !important;
+    font-size: 14px !important;
+    color: #333 !important;
+    margin-bottom: 15px !important;  /* Cách nút bấm ra */
+    box-shadow: none !important;
+}
+
+/* Đổi màu viền khi bấm vào nhập */
+.petposture-sidebar-form input.wpcf7-email:focus {
+outline: none !important;
+    box-shadow: none !important; /* Xóa bóng đổ mặc định */
+	border-color: rgba(62, 76, 87, 0.4) !important; /* Viền đậm hơn một chút để báo hiệu */
+    background-color: #ffffff !important; /* Nền trắng tinh khiết khi gõ chữ */
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng cho Placeholder (Chữ gợi ý) khi focus */
+.petposture-sidebar-form input[type="email"]:focus::placeholder {
+    opacity: 0.3; /* Làm mờ chữ gợi ý để khách tập trung vào nội dung mình gõ */
+    transition: opacity 0.3s ease;
+}
+
+/* 5. Nút bấm (Subscribe Button) */
+.petposture-sidebar-form input.wpcf7-submit {
+    width: 100% !important;          /* Chiếm hết chiều ngang */
+    height: 44px !important;         /* Cao bằng ô email */
+    background-color: #df8448 !important; /* MÀU CAM GIỐNG MẪU */
+    color: #ffffff !important;       /* Chữ trắng */
+    font-weight: 700 !important;     /* Chữ đậm */
+    font-size: 13px !important;
+    text-transform: uppercase !important; /* Tự động viết hoa chữ SUBSCRIBE */
+	  letter-spacing: 0.22em !important; /* Giãn chữ */
+    border: none !important;
+    cursor: pointer;
+    transition: all 0.3s ease;       /* Hiệu ứng mượt */
+}
+
+/* 5. Chữ ReCAPTCHA mờ tinh tế */
+.content-wrapper-sidebar p {
+
+    color: #999 !important;
+    font-size: 11px !important;
+    text-align: left !important;
+	  letter-spacing: 0.06em !important;
+	  margin-top: 15px !important;
+
+}
+
+.content-wrapper-sidebar a {
+	    color: #999 !important;
+}
+
+/* (Tùy chọn) Ẩn thông báo lỗi/thành công mặc định của CF7 cho gọn */
+.petposture-sidebar-form .wpcf7-response-output {
+    font-size: 12px;
+    margin: 5px 0 0 0 !important;
+    padding: 10px !important;
+}
+
+/* Đẩy thông báo lỗi lên cao hơn */
+.petposture-sidebar-form span.wpcf7-not-valid-tip {
+    margin-top: -5px !important; /* Số âm càng lớn thì càng chạy lên cao */
+    margin-bottom: 20px !important;
+    background: #ffe6e6;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border-left: 3px solid #dc3232;
+    width: 100%;
+}
+/*============================*/
+
+/* === Editors Picks === */
+.zosia-sidebar-list .box .box-text {
+	padding-left: 10px !important;
+}
+/*============================*/
+
+/* ==== Follow Me Sidebar ==== */
+.petposture-social-list {
+    display: flex !important;
+    flex-direction: column !important;
+    margin-top: 10px !important;
+}
+
+/* 3. Thiết kế từng dòng Social */
+.petposture-social-list .social-item {
+    display: flex !important;
+    align-items: center !important;
+	  margin-left: 10px !important;
+    padding: 12px 0 !important;
+    color: #3e4c57 !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Độ giãn chữ cao cấp */
+    font-weight: 600 !important;
+    font-size: 0.85em !important;
+    border-bottom: 1px solid rgba(62, 76, 87, 0.08) !important; /* Đường kẻ phân cách cực mảnh */
+    transition: all 0.3s ease !important;
+}
+
+/* 4. Tinh chỉnh Icon để chữ luôn thẳng hàng */
+.petposture-social-list .social-item i {
+    margin-right: 15px !important;
+    width: 20px !important;
+    text-align: center !important;
+    font-size: 1.1em !important;
+    opacity: 0.8;
+}
+
+/* 5. Hiệu ứng Hover màu cam thương hiệu */
+.petposture-social-list .social-item:hover {
+    color: #df8448 !important;
+    padding-left: 8px !important; /* Nhích nhẹ tinh tế */
+}
+
+/* Loại bỏ đường kẻ cho dòng cuối cùng cho sạch sẽ */
+.petposture-social-list .social-item:last-child {
+    border-bottom: none !important;
+}
+
+/* =========================== */
+
+/* ======== BLOG PAGE ======== */
+/* ===== Featured Posts ===== */
+/* --- ZOSIA HERO SPLIT (Ảnh Trái - Chữ Phải) --- */
+
+/* 1. Căn giữa nội dung và tạo khung */
+.zosia-hero-split .box {
+    display: flex !important;
+    flex-direction: row !important; /* Xếp ngang */
+    align-items: center !important; /* Căn giữa dọc: Đây là mấu chốt */
+    background: #fff !important; /* Nền trắng */
+    overflow: hidden;
+    border: none !important;
+}
+
+/* 2. Chỉnh phần Ảnh (Cột trái) */
+.zosia-hero-split .box-image {
+    margin-bottom: 0 !important;
+    /* Flatsome tự xử lý width dựa trên shortcode, ta chỉ cần bỏ margin */
+		box-shadow: 0 0 25px rgba(0,0,0,0.07);
+	   padding: 10px !important;
+}
+
+/* 3. Chỉnh phần Chữ (Cột phải) */
+.zosia-hero-split .box-text {
+    padding: 40px 50px !important; /* Khoảng cách chữ thoáng hơn */
+    width: 45% !important; /* Đảm bảo phần chữ chiếm hết phần còn lại */
+}
+
+/* 4. Tiêu đề to và đậm giống mẫu */
+.zosia-hero-split .entry-title {
+    font-size: 2.2em !important; /* Chữ to */
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    margin-bottom: 15px !important;
+}
+
+/* 5. Chỉnh đoạn trích dẫn (Excerpt) */
+.zosia-hero-split .from_the_blog_excerpt {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* 6. Chỉnh Metadata (Ngày tháng/Tác giả) */
+.zosia-hero-split .post-meta {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+		padding-bottom: 15px !important;
+}
+
+/* --- FIX LỖI ẨN NỘI DUNG (LUÔN HIỂN THỊ 100%) --- */
+
+/* 1. Ép hiển thị toàn bộ khung chữ */
+.zosia-hero-split .box-text,
+.zosia-hero-split .post-meta,
+.zosia-hero-split .from_the_blog_excerpt {
+    opacity: 1 !important;      /* Luôn hiện rõ, không mờ */
+    visibility: visible !important;
+    transform: none !important; /* Tắt hiệu ứng trượt */
+    display: block !important;
+}
+
+
+.zosia-hero-split .post-meta {
+    color: #888 !important;     /* Ngày tháng màu xám nhạt */
+}
+
+/* 3. Tắt hiệu ứng trượt lên của Flatsome (nếu có) */
+.zosia-hero-split .box:hover .box-text {
+    transform: none !important;
+}
+
+.entry-header-text {
+  padding-bottom: 10px !important;
+	border-bottom: 1px solid #eee !important;
+}
+
+/* --- Responsive cho Mobile (Về lại dạng dọc) --- */
+@media (max-width: 849px) {
+    .zosia-hero-split .box {
+        flex-direction: column !important; /* Xếp dọc trên điện thoại */
+    }
+    .zosia-hero-split .box-image, 
+    .zosia-hero-split .box-text {
+        width: 100% !important;
+    }
+    .zosia-hero-split .box-text {
+        padding: 20px !important;
+    }
+}
+
+
+/* --- FIX LỖI ẨN TEXT Ở LATEST POSTS (Zosia Grid) --- */
+
+/* 1. Ép hiển thị toàn bộ nội dung trong thẻ bài viết */
+.zosia-grid .box-text,
+.zosia-grid .post-meta,
+.zosia-grid .from_the_blog_excerpt {
+    opacity: 1 !important;        /* Luôn hiện 100% */
+    visibility: visible !important;
+    transform: none !important;   /* Tắt hiệu ứng trượt lên */
+}
+
+
+.zosia-grid .post-meta {
+    color: #888 !important;       /* Ngày tháng màu xám nhạt */
+    display: block !important;    /* Đảm bảo không bị ẩn */
+}
+
+/* 3. Tắt hoàn toàn hiệu ứng hover làm dịch chuyển chữ */
+.zosia-grid .box:hover .box-text {
+    transform: none !important;
+}
+
+/* --- FIX GIAO DIỆN LATEST POSTS (GRID CARD STYLE) --- */
+
+/* 1. Tạo khung thẻ bài (Card) */
+.zosia-grid .box {
+    background-color: #ffffff !important; /* Nền trắng */
+	padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important; /* Đổ bóng nhẹ */
+    border: 1px solid #f0f0f0 !important; /* Viền mờ bao quanh */
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* 2. Căn chỉnh phần nội dung chữ */
+.zosia-grid .box-text {
+    padding: 20px 10px !important; /* Khoảng cách lề rộng thoáng */
+    text-align: left !important;   /* Căn trái toàn bộ */
+}
+
+/* 3. Chỉnh Tiêu đề bài viết */
+.zosia-grid .entry-title {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #111 !important;
+    margin-bottom: 10px !important;
+    line-height: 1.4 !important;
+}
+
+/* 4. Chỉnh màu metadata (Ngày tháng/Tác giả) */
+.zosia-grid .post-meta {
+    font-size: 12px !important;
+    color: #999 !important;
+    text-transform: uppercase;
+    margin-bottom: 10px !important;
+    display: block !important;
+}
+
+/* Ẩn dấu gạch ngang (divider) nhỏ dưới ngày tháng */
+.post-item .is-divider {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+}
+
+/* 5. Ẩn đoạn mô tả ngắn (Excerpt) để thẻ gọn gàng giống mẫu */
+/* (Nếu bạn muốn hiện mô tả thì xóa đoạn này đi) */
+.zosia-grid .from_the_blog_excerpt {
+    display: none !important; 
+}
+
+/* --- 6. TẠO NÚT "CONTINUE READING" CÓ KẺ NGANG --- */
+a.more-link::after {
+    display: block;
+    
+    /* Đường kẻ ngang ngăn cách */
+    border-top: 1px solid #eee;
+    width: 100%;
+    
+    /* Căn chỉnh vị trí */
+    margin-top: 20px;
+    padding-top: 15px;
+    
+    /* Style chữ */
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Đổi màu cam khi di chuột vào thẻ */
+a.more-link:hover {
+    color: #df8448; 
+}
+
+/* Đổi Load More Posts sang Older Posts - Blog Page */
+/* 1. Tùy chỉnh khung nút: Nền đen, bo tròn, ẩn chữ cũ */
+.ux-relay__button.ux-relay__load-more-button {
+    background-color: #df8448 !important; /* Màu nền đen */
+    border: 1px solid #df8448 !important; /* Viền đen (nếu có) */
+    padding: 10px 30px !important;        /* Độ rộng của nút */
+    
+    /* Thủ thuật ẩn chữ "Load more" mặc định */
+    font-size: 0 !important;
+    color: transparent !important;
+    
+    /* Hiệu ứng mượt mà */
+    transition: all 0.3s ease;
+    box-shadow: none !important;
+}
+
+/* 2. Chèn chữ "Older Posts >" mới vào */
+.ux-relay__button.ux-relay__load-more-button::after {
+    content: "Older Posts >";             /* Nội dung chữ mới */
+    font-size: 15px !important;           /* Kích thước chữ hiển thị */
+    color: #ffffff !important;            /* Chữ màu trắng */
+    font-weight: 700;                     /* Chữ đậm */
+    display: block;                       /* Hiển thị dạng khối để căn chỉnh */
+    line-height: initial;                 /* Reset dòng */
+    text-transform: capitalize;           /* Viết hoa chữ cái đầu */
+}
+
+/* 3. Hiệu ứng khi di chuột vào (Hover) */
+.ux-relay__button.ux-relay__load-more-button:hover {
+    background-color: #B25A1F !important; /* Màu cam đậm khi hover */
+}
+
+
+/* --- PHẦN 2: KHẮC PHỤC LỖI XOAY VÒNG (QUAN TRỌNG) --- */
+
+/* 1. Cấm nút xoay và cấm biến thành hình tròn */
+.ux-relay__button.ux-relay__load-more-button.loading {
+    animation: none !important;           /* Cấm xoay */
+    width: auto !important;               /* Cấm co lại thành chấm tròn */
+    height: auto !important;              
+    padding: 10px 30px !important;        /* Giữ nguyên độ dày nút */
+    background-color: #df8448 !important; /* Giữ nguyên màu nền */
+    opacity: 0.7 !important;              /* Chỉ làm mờ nhẹ để báo hiệu đang bấm */
+    box-shadow: none !important;
+    transform: none !important;           /* Cấm mọi sự biến hình */
+}
+
+/* 2. Xử lý phần chữ bên trong khi đang tải */
+.ux-relay__button.ux-relay__load-more-button.loading::after {
+    content: "Loading..." !important;     /* Đổi chữ thành Loading... cho chuyên nghiệp */
+    display: block !important;            /* Hiện chữ rõ ràng */
+    border: none !important;              /* Xóa viền loading tròn (nếu có) */
+    width: auto !important;               
+    height: auto !important;
+    margin: 0 !important;                 /* Căn chỉnh lại vị trí */
+    animation: none !important;           /* Cấm chữ xoay */
+    
+    /* Ghi đè lên style loading mặc định của Flatsome */
+    position: static !important;          
+    opacity: 1 !important;
+}
+
+/* 3. Ẩn biểu tượng xoay mặc định (nếu theme tự chèn thêm) */
+.ux-relay__button.ux-relay__load-more-button.loading::before {
+    display: none !important;
+}
+
+/* 1. Thiết lập khung bài viết dãn đều để đẩy chữ xuống đáy */
+.box-text {
+    flex-grow: 1;
+    display: flex !important;
+    flex-direction: column !important;
+    padding-bottom: 20px !important; /* Tạo khoảng thở phía dưới */
+}
+
+/* 2. Xử lý nút Continue Reading thành dạng Text + Gạch ngang */
+/* Nhắm vào cả 2 trường hợp class mà Flatsome có thể sinh ra */
+.box-text a.more-link,
+.box-text a.button { 
+    /* Đẩy nút xuống đáy cùng */
+    margin-top: auto !important;
+    
+    /* XÓA SẠCH style nút bấm cũ (nền, bóng, viền tròn...) */
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    
+    /* TẠO style mới giống mẫu */
+    border-top: 1px solid #e1e1e1 !important; /* Đường kẻ mờ bên trên */
+    padding: 15px 0 0 0 !important;            /* Cách đường kẻ ra một chút */
+    margin-bottom: 0 !important;
+    letter-spacing: 1px !important;     /* Giãn chữ */
+    
+    /* Căn chỉnh */
+    width: 100% !important;          /* Chiếm hết chiều ngang để kẻ dòng */
+    text-align: left !important;     /* Căn trái */
+    display: block !important;
+}
+
+/* 3. Hiệu ứng khi di chuột vào (Chữ đen hơn) */
+.box-text a.more-link:hover,
+.box-text a.button:hover {
+    color: #df8448 !important;
+    background-color: transparent !important;
+    transform: none !important;      /* Không cho bay lên */
+    box-shadow: none !important;
+}
+
+/* 4. Thêm dấu > phía sau (nếu theme chưa có) */
+.box-text a.more-link::after,
+.box-text a.button::after {
+    content: " >";
+    margin-left: 4px;
+}
+
+/* (Phòng hờ) Ẩn icon mặc định của theme nếu nó tự chèn vào */
+.box-text a.more-link i,
+.box-text a.button i {
+    display: none !important;
+}
+/* ========================== */
+/* ====== Single Posts ====== */
+/* == Đưa ảnh lên vị trí đầu tiên == */
+
+/* 1. Biến Entry Header thành khung Flexbox dọc */
+.single .entry-header {
+    display: flex !important;
+    flex-direction: column;
+	  order: 1; /* [1] HEADER (Ảnh + Tiêu đề + Ngày) */
+}
+
+
+
+/* 2. Đẩy khối ảnh (.entry-image) lên vị trí đầu tiên (trên tiêu đề) */
+.single .entry-header .entry-image.relative {
+    order: -1 !important;
+    margin-bottom: 20px; /* Tạo khoảng cách giữa ảnh và tiêu đề */
+    width: 100%;
+}
+
+/* 3. Tinh chỉnh ảnh để hiển thị đẹp, không bị méo */
+.single .entry-header .entry-image.relative img {
+    width: 100%;
+    height: auto; /* Để auto an toàn hơn 700px cứng */
+    max-height: 700px;
+    object-fit: cover;
+    display: block;
+	box-shadow: 0 0 25px rgba(0,0,0,0.07);
+	padding: 10px;
+}
+
+/* --- CATEGORY DẠNG LABEL MÀU CAM --- */
+.single .entry-header .cat-links,
+.single .entry-header .entry-category,
+.single .entry-header .is-xsmall {
+    order: -2 !important;
+    margin-bottom: 5px;
+    display: block !important;
+    line-height: 1;
+    /* Mẹo: Ẩn dấu phẩy hoặc chữ thừa giữa các link */
+    font-size: 0 !important; /* Đã thêm lại dòng này để ẩn dấu phẩy */
+}
+
+/* Style cho nút Category */
+.single .entry-header .cat-links a,
+.single .entry-header .entry-category a,
+.single .entry-header .is-xsmall a {
+    display: inline-block;
+    background-color: #df8448; /* Nền màu cam */
+    color: #ffffff !important; /* Chữ màu trắng */
+    font-size: 11px !important; /* Cỡ chữ bên trong nút */
+    font-weight: bold;
+    text-transform: uppercase; 
+    padding: 6px 12px; 
+    border-radius: 5px; 
+    margin-right: 6px; 
+    margin-bottom: 5px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+/* Hiệu ứng khi di chuột vào nút */
+.single .entry-header .cat-links a:hover,
+.single .entry-header .entry-category a:hover {
+    background-color: #B25A1F; 
+    transform: translateY(-2px); 
+}
+
+/* Chỉ ẩn divider trên trang bài viết chi tiết */
+.single .entry-divider.is-divider.small {
+    display: none !important;
+}
+
+/* Ẩn toàn bộ phần "by [author]" (tác giả) ở trang bài viết đơn */
+.single .entry-meta .byline,
+.single .entry-meta .author {
+    display: none !important;
+}
+
+/* Ẩn chữ "Posted on" */
+.single .entry-meta .posted-on {
+    font-size: 0 !important;
+}
+
+/* FIX LỖI LẶP NGÀY: Ẩn hẳn phần ngày cập nhật (updated) */
+.single .entry-meta .posted-on .updated {
+    display: none !important;
+}
+
+/* Chỉ hiển thị ngày đăng (published) */
+.single .entry-meta .posted-on .entry-date,
+.single .entry-header .posted-on a,
+.single .entry-header .posted-on time,
+.single .entry-meta .posted-on .published {
+    font-size: 13px !important; 
+    display: inline-block !important;
+    background-color: transparent !important; 
+    color: #777777 !important; 
+    padding: 0 !important; 
+    border-radius: 0 !important;
+    font-weight: normal !important; 
+    text-transform: capitalize; 
+}
+
+/* Tắt link ở ngày đăng (biến thành chữ thường) */
+.single .entry-header .posted-on a {
+    pointer-events: none !important; 
+    cursor: default !important;      
+    text-decoration: none !important; 
+    color: #3e4c57 !important;       
+}
+
+/* ========================== */
+.single .entry-content blockquote {
+color: #3e4c57 !important;
+    border-left: none !important;       /* Xóa đường kẻ dọc bên trái */
+    border-top: 1px solid #eee !important;    /* Thêm đường kẻ trên */
+    border-bottom: 1px solid #eee !important; /* Thêm đường kẻ dưới */
+    padding-top: 20px !important;
+    margin-top: 30px !important;        /* Cách xa đoạn văn trên */
+    margin-bottom: 30px !important;     /* Cách xa đoạn văn dưới */
+    background-color: transparent !important; /* Xóa màu nền xám (nếu có) */
+    font-style: italic;                 /* (Tùy chọn) Chữ nghiêng cho giống trích dẫn */
+}
+
+footer {
+    order: 4 !important;
+}
+
+.blog-share .is-divider {
+	display: none !important; /* Ẩn diviver phía trên share icon của footer */
+}
+
+.blog-share {
+	text-align: left !important;
+ /* Share icon footer đưa về bên trái */
+}
+
+/* Thêm dòng chữ "Share this article" */
+.blog-share .share-icons::before {
+    content: "Share this article";
+    display: block;
+    font-size: 17px;
+    color: #999; /* Màu chữ xám nhạt */
+    margin-bottom: 15px;
+    font-family: inherit;
+    font-weight: 400;
+}
+.blog-share .social-icons {
+    display: block !important;
+    padding-top: 25px;
+    border-top: 1px solid #eee; /* Đường kẻ ngăn cách giữa Tags và Share */
+    width: 100%;
+}
+
+
+/* Mẹo quan trọng: Ẩn dòng chữ "This entry was posted in..." */
+footer.entry-meta {
+    font-size: 0 !important; 
+    display: block !important;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+/* "Hồi sinh" các link (Tags) với giao diện mới */
+footer.entry-meta a {
+    font-size: 11px !important; /* Kích thước chữ */
+    display: inline-block;
+    background-color: #f7f7f7; /* Nền xám nhẹ */
+    color: #555;               /* Chữ màu xám đậm */
+    padding: 6px 16px;         /* Độ dày nút */
+    border-radius: 5px;       /* Bo tròn như viên thuốc */
+	  margin-top: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #e1e1e1; /* Viền mờ */
+    transition: all 0.2s;
+}
+
+/* Hiệu ứng khi di chuột vào Tags */
+footer.entry-meta a:hover {
+    background-color: #df8448; /* Đổi màu cam */
+    color: #fff;               /* Chữ trắng */
+    border-color: #df8448;
+}
+
+/* --- SINGLE POST: COMMENT RESPOND REFINEMENT --- */
+.single #comments .comment-respond {
+	  background-color: transparent !important;
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+    padding: 30px !important; /* Tạo khoảng trống cho nội dung "thở" */
+    margin-top: 20px !important;
+}
+
+#comments .comment-respond .comment-reply-title {
+	font-size: 16px !important; /* Hiện chữ mới */
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    font-weight: 700 !important;
+}
+
+/* =========================== */
+
+/* =========================== */
+/* === STYLE NÚT LEAVE COMMENT (TOGGLE) === */
+/* =========================== */
+
+/* 1. Style khung nút bấm */
+#toggle-comment-btn {
+    font-size: 18px;
+    font-weight: 700;
+	  text-transform: uppercase !important;
+	  letter-spacing: 0.12em !important; /* Giãn chữ chuẩn Luxury */
+    text-align: center !important;
+    cursor: pointer;
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+	  background-color: transparent !important;
+	  padding: 15px 20px !important;
+    transition: all 0.3s;
+	  
+    
+    /* Căn giữa nội dung */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    
+    /* Đảm bảo luôn nổi lên trên */
+    position: relative;
+    z-index: 10;
+}
+
+/* Hiệu ứng khi di chuột */
+#toggle-comment-btn:hover {
+    border-color: #999 !important;
+}
+
+/* 2. Style mũi tên */
+#toggle-comment-btn .arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+/* Khi đang mở thì xoay mũi tên */
+#toggle-comment-btn.open .arrow {
+    transform: rotate(180deg);
+}
+/* =========================== */
+
+/* === TÙY CHỈNH NÚT POST COMMENT  === */
+
+#respond input#submit,
+#respond input[type="submit"] {
+    background-color: #df8448 !important; /* Màu cam */
+    text-transform: capitalize !important; /* Viết hoa chữ cái đầu */
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border: none !important;
+    transition: background-color 0.3s;
+		letter-spacing: 0.15em !important;
+	text-transform: uppercase !important;
+}
+
+/* Style nút Post Comment khi click */
+#respond input#submit:hover,
+#respond input[type="submit"]:hover {
+    background-color: #c9733c !important; /* Hiệu ứng hover */
+}
+
+#respond label {
+	font-size: 0.9em !important;
+	color: #3e4c57 !important;
+}
+
+/* =========================== */
+
+/* ====== CONTACT PAGE ====== */
+
+/* ===== CONTACT FORM 7 ===== */
+/* 1. Tiêu đề đồng bộ Footer (In hoa, giãn chữ, gạch cam) */
+.contact-form-petposture h2, .contact-form-petposture h3 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 500 !important;
+    position: relative;
+    padding-bottom: 10px !important;
+    margin-bottom: 20px !important;
+}
+
+/* Thêm gạch cam "chữ ký" dưới các tiêu đề */
+.contact-form-petposture h2::after, 
+.contact-form-petposture h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background-color: #df8448 !important;
+}
+
+/* 2. Style Form: Xóa nền tối riêng lẻ, tạo sự thanh thoát */
+.contact-form {
+    background-color: transparent !important; /* Xóa box tối rời rạc */
+}
+
+.contact-form label {
+    display: block;
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    font-size: 0.8em !important;
+    color: #3e4c57 !important;
+    margin-bottom: 5px;
+    padding-top: 25px
+}
+
+.contact-form input:not([type="submit"]),
+.contact-form textarea {
+    background-color: transparent !important;
+    border: none !important;
+    /* Tăng độ đậm của viền dưới từ 0.15 lên 0.3 để rõ nét hơn trên nền trắng */
+    border-bottom: 1px solid rgba(62, 76, 87, 0.3) !important; 
+    padding: 12px 0 !important;
+    /* Sử dụng màu xanh Slate đậm cho chữ khách hàng gõ vào */
+    color: #3e4c57 !important; 
+    font-size: 1em !important;
+    font-weight: 400 !important;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+
+/* 3. Sửa lỗi Placeholder bị mờ bợt */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(62, 76, 87, 0.5) !important;
+    opacity: 1 !important; /* Ép hiển thị rõ nét */
+}
+
+/* 1. Cho các ô nhập liệu văn bản và email */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(62, 76, 87, 0.5) !important; /* Màu xanh Slate mờ nhẹ, không bị bợt */
+    opacity: 1 !important; /* Loại bỏ độ mờ mặc định của trình duyệt để chữ sắc nét hơn */
+    font-size: 1.1em;
+    font-weight: 400;
+		padding-left: 10px !important;
+
+}
+
+/* 2. Hỗ trợ cho các trình duyệt cũ hơn */
+.contact-form input::-webkit-input-placeholder,
+.contact-form textarea::-webkit-input-placeholder {
+    color: rgba(62, 76, 87, 0.5) !important;
+    opacity: 1 !important;
+}
+
+.contact-form input:-moz-placeholder,
+.contact-form textarea:-moz-placeholder {
+    color: rgba(62, 76, 87, 0.5) !important;
+    opacity: 1 !important;
+}
+
+/* 3. Hiệu ứng khi khách hàng click vào (Làm mờ Placeholder để tập trung gõ) */
+.contact-form input:focus::placeholder,
+.contact-form textarea:focus::placeholder {
+    color: rgba(62, 76, 87, 0.2) !important;
+    transition: color 0.3s ease;
+}
+
+.contact-form
+input[type="submit"] {
+    background-color: #DF8448 !important;
+	padding: 2px !important;
+	width: 100% !important;
+	font-size: 18px !important;
+	text-transform: none;
+	letter-spacing: 0.12em !important;
+}
+/* =========================== */
+
+/* ====== Section FAQ - Contact Page ====== */
+.section-faq-cta {
+
+    padding: 2px 5px !important; /* Tăng khoảng trắng sang trọng */
+    text-align: center;
+}
+
+/* Tiêu đề thanh mảnh và sang trọng */
+.section-faq-cta h1 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ Luxury */
+    font-size: 1.2em !important;
+    font-weight: 500 !important;
+    color: #ffffff !important;
+    margin-bottom: 25px !important;
+}
+
+/* Thêm "chữ ký" đường kẻ cam mảnh 1px */
+.section-faq-cta h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+}
+
+/* Nội dung mờ tinh tế */
+.section-faq-cta p {
+    opacity: 0.7 !important; /* Phân cấp thị giác */
+    font-size: 0.95em !important;
+    max-width: 600px;
+    margin: 0 auto 35px !important;
+    line-height: 1.8;
+}
+
+/* Tinh chỉnh nút bấm */
+.section-faq-cta .button {
+    border: 1px solid #df8448 !important;
+    color: #df8448 !important;
+    background-color: transparent !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    padding: 8px 25px !important;
+    transition: all 0.4s ease !important;
+}
+
+.section-faq-cta .button:hover {
+    background-color: #df8448 !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 15px rgba(223, 132, 72, 0.3);
+}
+
+/*=============================*/
+
+.accordion-category-title h2 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 500 !important;
+    position: relative;
+	  padding-bottom: 8px !important;
+}
+
+/* Thêm "chữ ký" đường kẻ cam mảnh 1px */
+.accordion-category-title h2::after {
+content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background-color: #df8448 !important; /* Cam thương hiệu */
+}
+
+/* 1. Định dạng văn bản cho Span để tạo vẻ sang trọng */
+.accordion-list .question-title  span {
+    text-transform: none !important; /* Giữ chữ thường để khách hàng dễ đọc câu hỏi dài */
+    letter-spacing: 0.02em !important; 
+    font-weight: 500 !important;
+    color: #3e4c57 !important; /* Màu xanh Slate đặc trưng */
+font-size: 0.98em !important; /* Tăng nhẹ kích thước để phân biệt với nội dung */
+    transition: all 0.3s ease;
+}
+
+/* 2. Hiệu ứng khi mở hoặc di chuột vào câu hỏi */
+.accordion-list .question-title .active span {
+	  font-weight: 600 !important;
+}
+
+.accordion-list .question-title .active span,
+.accordion-list .question-title :hover span {
+	  background-color: transparent !important; /* Xóa nền xám cho thanh thoát */
+    color: #df8448 !important; /* Chuyển sang màu cam khi tương tác */
+	  border: none !important; /* Xóa bỏ khung viền bao quanh */
+}
+
+/* 4. Đảm bảo icon mũi tên cũng đồng bộ màu cam khi mở */
+.accordion-list .question-title.active .icon-angle-down,
+.accordion-list .question-title.active .icon-angle-up {
+    color: #df8448 !important;
+}
+
+/* 3. Xóa bỏ hoàn toàn nền xám và khung viền khi Span được kích hoạt */
+.accordion-list .question-title.active {
+    background-color: transparent !important; /* Loại bỏ nền xám trong ảnh image_369c4a.png */
+    border: none !important; /* Xóa khung viền bao quanh tiêu đề */
+	border-top-color: #3e4c57 !important;
+}
+
+.accordion-list .question-title {
+    border-top: none !important; 
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important; /* Viền dưới siêu mảnh */
+}
+
+.dark-section .col-inner {
+	padding-left: 15px !important;
+	padding-right: 15px !important;
+}
+
+.dark-section h1 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ Luxury */
+    font-size: 1.2em !important;
+    font-weight: 500 !important;
+    color: #ffffff !important;
+    margin-bottom: 25px !important;
+}
+
+/* Thêm "chữ ký" đường kẻ cam mảnh 1px */
+.dark-section h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+}
+
+.dark-section p {
+    opacity: 0.7 !important; /* Phân cấp thị giác */
+    font-size: 0.95em !important;
+    max-width: 600px;
+    margin: 0 auto 35px !important;
+    line-height: 1.8;
+}
+
+.dark-section .button {
+    border: 1px solid #df8448 !important;
+    color: #df8448 !important;
+    background-color: transparent !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    padding: 8px 25px !important;
+    transition: all 0.4s ease !important;
+}
+
+.dark-section .button:hover {
+    background-color: #df8448 !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 15px rgba(223, 132, 72, 0.3);
+}
+/*=============================*/
+
+
+
+/*====== OUR MISSION =======*/
+.mission-difference h2 {
+color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 25px !important;
+}
+
+.mission-difference h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+}
+
+.section-core-mission h2 {
+color: #df8448 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 25px !important;
+}
+
+.section-core-mission h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+}
+
+.compare-petposture h2 {
+color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 25px !important;
+}
+
+.compare-petposture h2::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+}
+
+.compare-petposture h3 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 500 !important;
+    position: relative;
+}
+
+/*=============================*/
+
+.title-page h1 {
+    color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.title-page h2 {
+color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 25px !important;
+}
+
+.title-page h3 {
+color: #5c6b78 !important; /* Màu xám Slate nhẹ hơn H2 để tạo phân cấp */
+    font-size: 1.2em !important;
+    line-height: 1.6 !important;
+    font-weight: 400 !important; /* Độ dày vừa phải, không quá đậm */
+    letter-spacing: 0.02em !important; /* Giãn chữ nhẹ để dễ đọc */
+    max-width: 700px !important; /* Giới hạn độ rộng để câu không bị quá dài */
+    margin: 0 auto 30px auto !important; /* Căn giữa và tạo khoảng cách với phần dưới */
+    font-style: italic !important; /* Nghiêng nhẹ nếu bạn muốn tạo cảm giác kể chuyện (storytelling) */
+}
+
+.title-page h4 {
+	text-transform: uppercase !important;
+	letter-spacing: 0.15em !important;
+}
+
+.title-page p {
+    font-size: 0.9em !important;
+    line-height: 1.8 !important;
+    opacity: 0.8 !important;
+    color: #555 !important;
+    font-weight: 500 !important; /* Load font 500 để chữ mượt hơn */
+    margin-bottom: 25px !important;
+}
+
+/*=============================*/
+/* ==== HOME PAGE ====*/
+
+/* --- CONVERT SEARCH ICON TO PRESTIGE TEXT --- */
+
+/* 1. Xử lý cột bao ngoài (Cực kỳ quan trọng) */
+.header-main .flex-col.flex-grow.flex-left {
+    display: flex !important;
+    justify-content: center !important; /* Ép cột flex-grow phải căn giữa nội dung */
+}
+
+/* 2. Giải phóng danh sách Nav khỏi lề trái */
+.header-main .nav-left {
+    justify-content: center !important;
+}
+
+/* 3. Căn giữa và định dạng thanh Search (0px Radius) */
+.header-search-form {
+    margin: 0 auto !important;
+    float: none !important;
+}
+
+/* 4. Ô nhập liệu (Input Field) */
+.header-search-form input[type="search"],
+.header-search-form .search-field {
+    border: 1px solid rgba(62, 76, 87, 0.15) !important;
+    border-right: none !important; /* Nối liền mạch với nút SEARCH */
+    border-radius: 0px !important;
+    height: 40px !important;
+    background-color: transparent !important;
+    font-size: 13px !important;
+    letter-spacing: 0.05em !important;
+    padding: 0 15px !important;
+}
+
+/* 5. Nút SEARCH (Cam Prestige với chữ SEARCH) */
+.header-search-form .searchform .button.icon {
+    background-color: #df8448 !important; /* Màu cam thương hiệu */
+    border-radius: 0px !important;
+    border: 1px solid #df8448 !important;
+    width: auto !important;
+    min-width: 120px !important; /* Đủ rộng cho text SEARCH của bạn */
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+}
+
+/* Ẩn icon và chèn chữ SEARCH */
+.header-search-form .searchform .button.icon i { display: none !important; }
+
+.header-search-form .searchform .button.icon::after {
+    content: "SEARCH" !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.22em !important; /* Đồng bộ Newsletter */
+}
+/*============================*/
+
+/* --- HEADER ICONS: REFINED STYLE --- */
+
+.header-nav .icon-heart, 
+.header-nav .icon-user, 
+.header-nav .icon-shopping-basket {
+    font-size: 1.1em !important; /* Làm icons thanh mảnh hơn */
+    color: #3e4c57 !important; /* Đưa về màu Slate Blue của PetPosture */
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.header-nav a:hover .icon-heart, 
+.header-nav a:hover .icon-user, 
+.header-nav a:hover .icon-shopping-basket {
+    color: #df8448 !important; /* Đổi màu cam khi hover đồng bộ nút SEARCH */
+    opacity: 1;
+}
+/*============================*/
+
+.home .title-page h1 {
+    color: #3e4c57 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+}
+
+.home .title-page h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: #df8448 !important;
+    margin: 15px auto 0 !important;
+margin-bottom: 25px !important;
+}
+
+.home .title-page h3 {
+	color: #fff !important;
+	font-style: normal !important;
+	font-size: 2em !important;
+	font-weight: 500 !important;
+	line-height: 1.2 !important;
+	letter-spacing: 0.15em !important;
+}
+
+.home .title-page h4 {
+	text-transform: uppercase !important;
+	letter-spacing: 0.15em !important;
+}
+
+.home .title-page p {
+	color: #fff !important;
+	font-size: 0.95rem !important;
+}
+
+.home .button {
+	letter-spacing: 0.15em !important;
+}
+
+/* --- HOMEPAGE: The Mealtime Difference --- */
+.home .compare-petposture-hompage h3 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 600 !important;
+    position: relative;
+}
+
+.home .compare-petposture-hompage a.button {
+	margin-left: 20px !important;
+}
+
+.home .petposture-mealtime-difference .button span {
+	letter-spacing: 0.02em !important;
+}
+
+/* --- HOMEPAGE: Why Choose PetPosture Box --- */
+
+/* 1. Ép tất cả các lớp lót về trong suốt để loại bỏ nền trắng */
+.home .icon-box,
+.home .icon-box .col-inner,
+.home .icon-box-wrapper {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* 2. Cấu trúc nội dung bên trong Box */
+.home .icon-box {
+    padding: 10px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+/* 3. Icon: Đồng bộ màu Slate Blue (#3e4c57) */
+.home .icon-box .icon-box-img {
+    width: 45px !important;
+    margin-bottom: 25px !important;
+    filter: none !important; /* Đảm bảo icon hiện đúng màu gốc của tệp */
+    opacity: 0.9 !important;
+}
+
+/* 4. Tiêu đề phụ: Uppercase & Letter-spacing (Chuẩn Luxury) */
+.home .icon-box .icon-box-text h3 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ tạo sự sang trọng */
+    color: #3e4c57 !important; /* Slate Blue signature */
+    font-size: 1.1em !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+}
+
+/* 5. Đoạn văn mô tả: Thanh thoát và cân đối */
+.home .icon-box .icon-box-text p {
+    color: #3e4c57 !important;
+    opacity: 0.8 !important;
+    line-height: 1.6 !important;
+    font-size: 0.95em !important;
+    max-width: 260px !important;
+    margin: 0 auto !important;
+}
+
+/* 6. Hiệu ứng Hover: Glassmorphism nhẹ nhàng */
+.home .icon-box:hover .col-inner {
+    background-color: rgba(255, 255, 255, 0.4) !important; /* Nền trắng mờ như kính */
+    box-shadow: 0 15px 35px rgba(62, 76, 87, 0.08) !important; /* Đổ bóng sâu hơn một chút khi hover */
+    transform: translateY(-8px) !important; /* Nổi bật hơn khi tương tác */
+    border-radius: 8px !important;
+}
+/* ================================================= */
+/* === FIX SLIDER MOBILE SCROLL TRUST BADGES - Why Choose PetPosture HOME PAGE === */
+/* ================================================= */
+@media (max-width: 550px) {
+/* 1. Ép Row phải nằm trên một hàng ngang, không cho phép xuống dòng */
+    .home .why-choose-petposture .row.mobile-scroll-force {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Cấm nhảy dòng tuyệt đối */
+        justify-content: flex-start !important; /* QUAN TRỌNG: Sửa lỗi không kéo được sang trái */
+        overflow-x: auto !important; /* Kích hoạt cuộn ngang */
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* 2. Ép kích thước các cột - Không cho phép chiếm 100% màn hình */
+    .home .why-choose-petposture .row.mobile-scroll-force > .col {
+        flex: 0 0 82% !important; /* Mỗi ô chiếm 82% để lộ ô tiếp theo */
+        max-width: 82% !important;
+        width: 82% !important;
+        scroll-snap-align: center;
+    }
+
+    /* 3. Đảm bảo các Icon Box bên trong cao bằng nhau */
+    .home .why-choose-petposture .icon-box {
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    /* 4. Ẩn thanh cuộn để giữ giao diện sạch sẽ */
+    .home .why-choose-petposture .row.mobile-scroll-force::-webkit-scrollbar {
+        display: none !important;
+    }
+	
+	/* 1. Hiện lại thanh cuộn và định dạng thành đường kẻ mỏng */
+    .home .why-choose-petposture .row.mobile-scroll-force::-webkit-scrollbar {
+        display: block !important; 
+        height: 2px !important; /* Siêu mỏng chuẩn Luxury */
+    }
+
+    /* 2. Đường ray của thanh tiến trình (Track) */
+    .home .why-choose-petposture .row.mobile-scroll-force::-webkit-scrollbar-track {
+        background: rgba(62, 76, 87, 0.05) !important; /* Màu Slate Blue cực mờ */
+        margin: 0 50px !important; /* Thu hẹp chiều dài để trông tinh tế hơn */
+    }
+
+    /* 3. Thanh chạy biểu thị vị trí (Thumb) */
+    .home .why-choose-petposture .row.mobile-scroll-force::-webkit-scrollbar-thumb {
+        background: #df8448 !important; /* Màu Cam thương hiệu */
+        border-radius: 0px !important; /* Góc vuông sắc sảo */
+    }
+}
+
+/* ==== HAPPY PETS BETTER POSTURE SECTION HOME PAGE ==== */
+
+/* 1. Đảm bảo các cột đều nhau tuyệt đối */
+.home .reviews-section .row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important; /* Ép các cột cao bằng nhau */
+}
+
+.home .reviews-section .col {
+    display: flex !important;
+}
+
+/* 2. Ép các ô về 0px Radius và xử lý viền */
+.home .reviews-section .testimonial-box {
+    border: 1px solid rgba(62, 76, 87, 0.08) !important;
+    border-bottom: none !important; /* Giữ ý tưởng "mở" của bạn */
+    box-shadow: none !important;
+    padding: 25px 20px !important;
+    
+    /* Logic Flexbox để đẩy tên khách hàng xuống đáy */
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* 3. Typography cho tiêu đề và nội dung */
+.home .reviews-section .testimonial-text h3 {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Tăng nhẹ độ giãn chữ để sang hơn */
+    padding-top: 10px !important;
+    font-size: 1.1em !important;
+}
+
+.home .reviews-section .testimonial-text {
+    font-style: italic !important;
+    line-height: 1.8 !important;
+    color: #555 !important;
+    font-size: 1.02em !important;
+    flex-grow: 1 !important; /* Phần này sẽ tự giãn để đẩy Author xuống dưới cùng */
+}
+
+/* 4. Tên khách hàng chuẩn Luxury */
+.home .reviews-section .testimonial-author {
+    text-transform: uppercase !important;  
+    letter-spacing: 0.22em !important; /* Đồng bộ với SEARCH và INSIGHTS */
+    font-weight: 700 !important;
+    font-style: normal !important;
+    margin-top: 30px !important;
+    text-align: right !important;
+    color: #df8448 !important; /* Điểm nhấn Cam thương hiệu */
+    font-size: 0.8em !important;
+}
+
+/* 5. Tinh chỉnh các ngôi sao "Quiet" hơn */
+.home .reviews-section .star-rating {
+    font-size: 11px !important;
+    opacity: 0.7 !important;
+    margin-bottom: 20px !important;
+}
+
+/* --- MOBILE SCROLL REVIEWS SECTION --- */
+@media (max-width: 550px) {
+    /* 1. Ép Row thành một hàng ngang dài vô tận */
+    .home .reviews-section .row.mobile-scroll-force {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Cấm nhảy dòng tuyệt đối */
+        justify-content: flex-start !important; /* QUAN TRỌNG: Sửa lỗi không kéo được sang trái */
+        overflow-x: auto !important; /* Bật cuộn ngang */
+        padding: 20px 15px !important;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+
+    }
+
+    /* 2. GIẢI PHÓNG ĐỘ RỘNG CỘT (Quan trọng nhất) */
+    .home .reviews-section .row.mobile-scroll-force > .col {
+        width: 85% !important; /* Không cho phép chiếm 100% màn hình */
+        flex: 0 0 85% !important; /* Ép kích thước cố định ở 85% */
+        max-width: 85% !important;
+        min-width: 280px; /* Đảm bảo ô không bị quá bé trên màn hình nhỏ */
+        scroll-snap-align: center;
+        padding: 0 10px !important;
+    }
+
+    /* 3. Đảm bảo các ô cao bằng nhau khi cuộn */
+    .home .reviews-section .testimonial-box {
+        height: 100% !important;
+        border-radius: 0px !important; /* Chuẩn 0px radius Luxury */
+        display: flex !important;
+        flex-direction: column !important;
+        border: 1px solid rgba(62, 76, 87, 0.08) !important;
+    }
+
+    /* 4. Ẩn thanh cuộn để giữ giao diện "Clean" */
+    .home .reviews-section .row.mobile-scroll-force::-webkit-scrollbar {
+        display: none !important;
+    }
+	
+		/* 1. Hiện lại thanh cuộn và định dạng thành đường kẻ mỏng */
+    .home .reviews-section .row.mobile-scroll-force::-webkit-scrollbar {
+        display: block !important; 
+        height: 2px !important; /* Siêu mỏng chuẩn Luxury */
+    }
+
+    /* 2. Đường ray của thanh tiến trình (Track) */
+    .home .reviews-section .row.mobile-scroll-force::-webkit-scrollbar-track {
+        background: rgba(62, 76, 87, 0.05) !important; /* Màu Slate Blue cực mờ */
+        margin: 0 50px !important; /* Thu hẹp chiều dài để trông tinh tế hơn */
+    }
+
+    /* 3. Thanh chạy biểu thị vị trí (Thumb) */
+    .home .reviews-section .row.mobile-scroll-force::-webkit-scrollbar-thumb {
+        background: #df8448 !important; /* Màu Cam thương hiệu */
+        border-radius: 0px !important; /* Góc vuông sắc sảo */
+    }
+	
+}
+
+/*============================*/
+/* --- REMOVE MARGIN TOP FOR BLOG SECTION --- */
+
+/* Nhắm trực tiếp vào hàng chứa các bài viết blog để ghi đè mã mặc định */
+.home .row.blog-tablet-3-col {
+    margin-top: 0 !important; /* Triệt tiêu khoảng cách 30px */
+}
+
+/* Section Blog - Home page - Tablet */
+/*
+@media (min-width: 550px) and (max-width: 849px) {
+    .blog-tablet-3-col .col {
+        flex-basis: 33.333% !important;
+        max-width: 33.333% !important;
+        width: 33.333% !important;
+    }
+    .blog-tablet-3-col .col:nth-child(n+4) { 
+			display: none !important; 
+	}
+    .blog-tablet-3-col .row {
+			flex-wrap: nowrap; 
+			overflow: hidden; 
+	}
+}
+*/
+
+@media (max-width: 550px) {
+	.home .row .box-text {
+		font-size: 0.95em !important;
+	}
+}
+
+@media (max-width: 550px) {
+/* 1. Nhắm vào hàng (row) nội bộ của element Blog Posts */
+    .home .insights-section .insights-scroll-force[class*="row"] {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Ngăn bài viết nhảy dòng */
+        overflow-x: auto !important; /* Kích hoạt cuộn ngang */
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 25px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* 2. Ép các bài viết (columns) dàn hàng ngang */
+    .home .insights-section .insights-scroll-force[class*="row"] > .col {
+        flex: 0 0 85% !important; /* Mỗi bài blog chiếm 85% chiều rộng màn hình */
+        max-width: 85% !important;
+        width: 85% !important;
+        scroll-snap-align: center;
+        padding: 0 10px !important;
+        float: none !important; /* Loại bỏ float cũ của theme */
+    }
+
+    /* 3. Đồng bộ 0px Radius cho ảnh bài viết */
+    .home .insights-section .insights-scroll-force .box-image,
+    .home .insights-section .insights-scroll-force .box-image img
+    .home .insights-section .insights-scroll-force .box{
+        border: 1px solid rgba(62, 76, 87, 0.03) !important;
+    }
+
+    /* 4. Tinh chỉnh tiêu đề bài viết cho thanh thoát */
+    .home .insights-section .insights-scroll-force .box-text h5 {
+        text-transform: uppercase !important;
+        letter-spacing: 0.08em !important;
+        font-weight: 700 !important;
+        margin-top: 3px !important;
+    }
+
+    /* 5. Ẩn thanh cuộn mặc định của trình duyệt */
+    .home .insights-section .insights-scroll-force .row::-webkit-scrollbar[class*="row"]::-webkit-scrollbar {
+        display: none !important;
+    }
+	
+		/* 1. Hiện lại thanh cuộn và định dạng thành đường kẻ mỏng */
+    .home .insights-section .insights-scroll-force::-webkit-scrollbar {
+        display: block !important; 
+        height: 2px !important; /* Siêu mỏng chuẩn Luxury */
+    }
+
+    /* 2. Đường ray của thanh tiến trình (Track) */
+    .home .insights-section .insights-scroll-force .row.insights-scroll-force::-webkit-scrollbar-track {
+        background: rgba(62, 76, 87, 0.05) !important; /* Màu Slate Blue cực mờ */
+        margin: 0 50px !important; /* Thu hẹp chiều dài để trông tinh tế hơn */
+    }
+
+    /* 3. Thanh chạy biểu thị vị trí (Thumb) */
+    .home .insights-section .row.insights-scroll-force::-webkit-scrollbar-thumb {
+        background: #df8448 !important; /* Màu Cam thương hiệu */
+        border-radius: 0px !important; /* Góc vuông sắc sảo */
+    }
+}
+	
+/*============================*/
+
+/* ===== MOBILE MENU ===== */
+
+/* 1. Nền Menu và khoảng cách */
+.mobile-sidebar-inner {
+    background-color: #ffffff !important;
+    padding-top: 10px !important; /* Giảm nhẹ để cân đối */
+}
+
+/* 2. Tinh chỉnh các mục Menu (Links) */
+.nav-sidebar > li > a {
+    color: #3e4c57 !important; /* Slate Blue */
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ Luxury */
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid rgba(62, 76, 87, 0.05) !important;
+    transition: all 0.3s ease;
+}
+
+/* 3. Chữ ký cam cho mục đang chọn (Active) */
+.nav-sidebar > li.current-menu-item > a::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0px !important;
+    left: 20px !important;
+    width: 35px !important;
+    height: 2px !important;
+    background-color: #df8448 !important; /* Cam PetPosture */
+}
+
+/* ========================================= */
+/* == MOBILE SEARCH: FORCE 40PX ALIGNMENT == */
+/* ========================================= */
+
+/* 1. Khung bao quanh Search trong Menu */
+.mobile-sidebar .search-form-wrapper {
+    padding: 15px 20px !important;
+}
+
+.mobile-sidebar .search-form {
+    display: flex !important;
+    align-items: stretch !important;
+    border-radius: 0px !important; /* Ép 0px Radius */
+    overflow: hidden;
+}
+
+/* 2. Ô nhập liệu (Search Input) */
+.mobile-sidebar .search-field {
+    height: 40px !important;
+    min-height: 40px !important; /* Ép nhận 40px */
+    border: 1px solid rgba(62, 76, 87, 0.15) !important;
+    border-right: none !important;
+    border-radius: 0px !important;
+    background-color: #fcfcfc !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    flex-grow: 1 !important;
+    box-shadow: none !important;
+}
+
+/* 3. NÚT SEARCH: Sửa lỗi không nhận chiều cao */
+.mobile-sidebar .searchform .button.icon {
+    height: 40px !important;
+    min-height: 40px !important; /* Rất quan trọng để bằng ô input */
+    max-height: 40px !important;
+    background-color: #df8448 !important; /* Cam thương hiệu */
+    color: #ffffff !important;
+    border-radius: 0px !important;
+    border: none !important;
+    width: 60px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    
+    /* Ép icon kính lúp vào giữa */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+}
+
+/* ========================================= */
+/* == MOBILE HEADER: ICONS & CART BUBBLE == */
+/* ========================================= */
+
+/* 1. Tinh chỉnh Icon Header */
+.header-mobile-icons .icon-search, 
+.header-mobile-icons .icon-shopping-cart, 
+.header-mobile-icons .icon-user,
+.header-mobile-icons .icon-menu {
+    color: #3e4c57 !important;
+    font-size: 1.15em !important;
+    opacity: 0.9;
+}
+
+/* 2. Số lượng giỏ hàng (Cart Bubble) */
+.header-mobile-icons .cart-icon strong {
+    background-color: #df8448 !important;
+    color: #ffffff !important;
+    border-radius: 50% !important; /* Giữ vòng tròn cho số lượng để dễ nhìn */
+    font-size: 9px !important;
+    height: 16px !important;
+    width: 16px !important;
+    line-height: 16px !important;
+}
+
+/* --- HIDE SEARCH ON HEADER (KEEP IN MENU) --- */
+@media (max-width: 849px) {
+    .header-main .header-search,
+    .header-main .header-search-form,
+    .header-main li.search-form {
+        display: none !important; /* Ẩn để Header thanh thoát */
+    }
+	.nav > li > a > i.icon-shopping-basket {
+		font-size: 18px !important;
+		
+}
+/* =========================== */
+
+/* == MINI-CART PETPOSTURE == */
+/* 1. TIÊU ĐỀ "CART" SẮC SẢO */
+.cart-popup-title span {
+    font-size: 16px !important; /* Hạ từ 18px xuống 16px để tăng vẻ tinh tế */
+    letter-spacing: 0.3em !important; /* Giãn chữ cực rộng để tạo Authority */
+    font-weight: 700 !important;
+    color: #3e4c57 !important; /* Slate Blue chuẩn */
+}
+
+.cart-popup-title .is-divider {
+    background-color: #df8448 !important; /* Cam PetPosture */
+    height: 2px !important; /* Làm mỏng đường kẻ để trông "Quiet" hơn */
+    width: 40px !important; /* Độ dài vừa phải, thanh thoát */
+    margin: 12px auto !important;
+}
+
+/* 2. DANH SÁCH SẢN PHẨM (EDITORIAL STYLE) */
+.widget_shopping_cart li a {
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+    letter-spacing: 0.07em !important;
+    font-size: 14px !important;
+}
+
+.widget_shopping_cart li .quantity {
+    letter-spacing: 0.08em !important;
+    font-size: 12px !important;
+    color: rgba(62, 76, 87, 0.6) !important; /* Làm mờ nhẹ phần giá để nổi bật tên SP */
+}
+
+/* Nút xóa (X) mảnh mai */
+.widget_shopping_cart li .remove {
+    border: 1px solid rgba(62, 76, 87, 0.15) !important; /* Viền mỏng hơn */
+    color: rgba(62, 76, 87, 0.4) !important;
+    font-weight: 300 !important;
+    transition: all 0.3s ease !important;
+}
+
+.widget_shopping_cart li .remove:hover {
+    color: #df8448 !important; /* Đổi màu cam khi muốn xóa */
+    border-color: #df8448 !important;
+}
+
+/* 3. PHẦN TỔNG PHỤ (SUBTOTAL) */
+.widget_shopping_cart .total {
+    border-top: 1px solid #f1f1f1 !important;
+    padding: 22px 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-size: 13px !important; /* Hạ từ 15px xuống 13px để phân cấp rõ hơn */
+    color: #3e4c57 !important;
+}
+
+/* 4. HỆ THỐNG NÚT MONOLITHIC (0PX RADIUS) */
+.widget_shopping_cart .buttons a.button {
+    height: 46px !important; /* Ép chiều cao cố định để hai nút bằng nhau */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 8px !important;
+    transition: all 0.4s ease !important;
+}
+
+/* VIEW CART (Slate Blue) */
+.widget_shopping_cart .buttons a.button.wc-forward {
+    background-color: #3e4c57 !important;
+    letter-spacing: 0.18em !important;
+    font-size: 13px !important;
+}
+
+/* CHECKOUT (Orange Prestige) */
+.widget_shopping_cart .buttons a.button.checkout {
+    background-color: #df8448 !important;
+    letter-spacing: 0.22em !important; /* Giãn chữ mạnh mẽ nhất cho nút quan trọng nhất */
+    font-weight: 800 !important;
+}
+/* =========================== */
+
+/* ======== CART PAGE ======== */
+
+/* 1. BẢNG SẢN PHẨM: TIÊU ĐỀ & TYPOGRAPHY */
+.shop_table thead th {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ tạo cảm giác thoáng */
+    font-size: 0.85em !important;
+    color: #3e4c57 !important; /* Slate Blue đặc trưng */
+    border-bottom: 2px solid #f1f1f1 !important;
+    padding: 15px 0 !important;
+}
+
+.shop_table td.product-name a {
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+}
+
+/* 2. NÚT CONTINUE SHOPPING */
+a.button-continue-shopping.button {
+    border-radius: 0px !important; /* Ép góc vuông chuẩn */
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    background-color: transparent !important;
+    color: #3e4c57 !important;
+    border: 1px solid rgba(62, 76, 87, 0.2) !important;
+    padding: 12px 20px !important;
+    display: inline-block !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+    opacity: 1 !important; /* Xóa bỏ độ mờ */
+}
+
+a.button-continue-shopping:hover {
+    background-color: #3e4c57 !important;
+    color: #ffffff !important;
+    border-color: #3e4c57 !important;
+    opacity: 1 !important;
+}
+
+/* 3. NÚT PHỤ: APPLY COUPON (FIX LỖI MỜ KHI HOVER) */
+.coupon .button, 
+input[name="apply_coupon"].button {
+    border-radius: 0px !important; /* Ép góc vuông */
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important;
+    font-weight: 700 !important;
+    background-color: transparent !important;
+    color: #3e4c57 !important;
+    border: 1px solid rgba(62, 76, 87, 0.2) !important;
+    height: auto !important;
+    padding: 10px 20px !important;
+    opacity: 1 !important;
+    transition: all 0.3s ease !important;
+    text-shadow: none !important;
+}
+
+.coupon .button:hover, 
+input[name="apply_coupon"].button:hover {
+    background-color: #3e4c57 !important;
+    color: #ffffff !important;
+    border-color: #3e4c57 !important;
+    opacity: 1 !important; /* Ép hiển thị rõ nét, không bị mờ */
+}
+
+/* 4. NÚT PROCEED TO CHECKOUT (ÉP NHẬN CSS) */
+.cart-totals .checkout-button, 
+a.checkout-button.button.alt {
+    background-color: #df8448 !important; /* Cam PetPosture */
+    border-radius: 0px !important; /* Ép góc vuông */
+    text-transform: uppercase !important;
+    letter-spacing: 0.18em !important; /* Giãn chữ quyền lực */
+    font-weight: 800 !important;
+    font-size: 14px !important;
+    padding: 12px 30px !important;
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    transition: all 0.4s ease !important;
+}
+
+.cart-totals .checkout-button:hover {
+    background-color: #3e4c57 !important;
+    letter-spacing: 0.22em !important;
+    opacity: 1 !important;
+}
+
+/* 5. TRUST BADGES: LOẠI BỎ NỀN XÁM (QUIET STYLE) */
+.cart-footer-box .row {
+    display: flex !important;
+    justify-content: space-between !important; /* Dàn đều các cột ra hết chiều rộng */
+    align-items: flex-start !important;
+    margin-top: 40px !important;
+    max-width: 100% !important;
+}
+
+.cart-footer-box .col {
+    flex: 1 !important; /* Ép các cột có độ rộng bằng nhau tuyệt đối */
+    padding: 0 15px !important;
+}
+
+/* 2. ĐỊNH DẠNG CHỮ & ICON (PRESTIGE STYLE) */
+.cart-footer-box .icon-box {
+    background-color: transparent !important;
+    border: none !important;
+    text-align: center !important;
+}
+
+.cart-footer-box .icon-box-text h5.uppercase {
+    font-size: 11.5px !important; /* Kích thước rõ nét */
+    letter-spacing: 0.15em !important; /* Giãn chữ chuẩn Luxury */
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+    margin-top: 15px !important;
+}
+
+/* --- MOBILE & TABLET TRUST BADGES OPTIMIZATION --- */
+
+@media (max-width: 849px) {
+    .cart-footer-box .row {
+        flex-wrap: wrap !important; /* Cho phép xuống dòng trên màn hình nhỏ */
+        justify-content: center !important;
+    }
+
+    .cart-footer-box .col {
+        flex: 0 0 50% !important; /* Mỗi icon chiếm 1/2 màn hình */
+        max-width: 50% !important;
+        margin-bottom: 30px !important; /* Khoảng cách giữa 2 hàng */
+    }
+
+    .cart-footer-box .icon-box-text h5.uppercase {
+        font-size: 11px !important;
+        min-height: 35px; /* Giúp các icon luôn thẳng hàng dù chữ dài ngắn khác nhau */
+    }
+}
+
+/* 6. ĐƯỜNG KẺ TOTAL */
+.cart_totals table tr.order-total th, 
+.cart_totals table tr.order-total td {
+    border-top: 2px solid #3e4c57 !important; /* Hiện lại đường kẻ Slate Blue đậm */
+    padding-top: 20px !important;
+}
+
+.cart_totals table tr td, 
+.cart_totals table tr th {
+    padding: 15px 0 !important;
+}
+
+.cart_totals th.product-name {
+    letter-spacing: 0.12em !important;      
+}
+
+/* --- CART/CHECKOUT PROCESS STEPS: PRESTIGE STYLE --- */
+
+/* --- FIXED: CHECKOUT BREADCRUMBS PRESTIGE --- */
+
+/* 1. Căn chỉnh khoảng cách tổng thể */
+nav.checkout-breadcrumbs {
+    padding: 35px 0 !important;
+}
+
+/* 2. Tăng kích thước chữ & giãn chữ rộng hơn */
+nav.checkout-breadcrumbs a, 
+nav.checkout-breadcrumbs span,
+nav.checkout-breadcrumbs .divider {
+    text-transform: uppercase !important;
+    letter-spacing: 0.2em !important; /* Tăng thêm độ giãn chữ để trông "Prestige" */
+    font-size: 14px !important; /* Tăng từ 12px lên 14px để rõ nét */
+    font-weight: 700 !important;
+    color: #3e4c57 !important; /* Màu Slate Blue của PetPosture */
+    opacity: 0.25; /* Làm mờ các bước chưa tới để tạo chiều sâu */
+}
+
+/* 3. HIỆN RÕ BƯỚC HIỆN TẠI (ACTIVE STEP) */
+nav.checkout-breadcrumbs .current, 
+nav.checkout-breadcrumbs .active,
+nav.checkout-breadcrumbs .current a,
+nav.checkout-breadcrumbs .current span {
+    opacity: 1 !important; /* Hiện rõ chữ bước hiện tại */
+    padding-left: 2px !important;
+}
+
+/* 4. VÒNG TRÒN SỐ: ÉP MÀU CAM THƯƠNG HIỆU */
+nav.checkout-breadcrumbs .step-number {
+    background-color: #df8448 !important; /* Cam PetPosture đặc trưng */
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 24px !important; /* Tăng nhẹ size vòng tròn để cân đối với chữ 14px */
+    height: 24px !important;
+    border-radius: 50% !important;
+    margin-right: 12px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    opacity: 1 !important; /* Đảm bảo số luôn hiện rõ */
+}
+
+/* 5. Bước chưa tới: Số sẽ có màu xám nhẹ */
+nav.checkout-breadcrumbs li:not(.current) .step-number {
+    background-color: #e5e5e5 !important;
+    color: #ffffff !important;
+    opacity: 0.5 !important;
+}
+/* =========================== */
+
+/* ====== CHECKOUT PAGE ====== */
+
+/* PHẦN COUPON VÀ THÔNG BÁO */
+.woocommerce-form-coupon-toggle .woocommerce-info {
+    border-top: 2px solid #3e4c57 !important; /* Nhấn mạnh bằng Slate Blue */
+    padding-top: 10px !important;
+}
+
+
+/* 1. Tiêu đề các mục (Billing Details, Your Order) */
+#order_review_heading {
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ chuẩn Luxury */
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #3e4c57 !important; /* Màu Slate Blue */
+}
+
+
+/* Đổi chữ "BILLING DETAILS" gốc thành "CONTACT INFORMATION" */
+.woocommerce-checkout .woocommerce-billing-fields h3 {
+   visibility: hidden; /* Ẩn chữ Billing Details gốc */
+    position: relative;
+    display: block !important; 
+	  padding: 10px !important;
+	  margin-top: 20px !important;
+}
+
+.woocommerce-checkout .woocommerce-billing-fields h3::after {
+    content: "CONTACT INFORMATION";
+    visibility: visible; /* Hiện chữ mới */
+    position: absolute;
+    left: 0;
+    top: 0;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ chuẩn Luxury */
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+	    /* TẠO DÒNG KẺ VÀ KHOẢNG CÁCH THỰC TẾ */
+    height: 40px !important; /* Cấp chiều cao cố định để không bị sụp */
+    border-bottom: 1px solid #f1f1f1 !important; /* Dòng kẻ Full-width */
+    width: 100% !important;	
+}
+
+/* 3. Tinh chỉnh khoảng cách cho Newsletter để không bị dính */
+#billing_country_field {
+    margin-top: 80px !important;
+    position: relative;
+    padding-top: 25px !important;
+    border-top: 1px solid #f1f1f1 !important; /* Đường kẻ Full-width đồng bộ phía trên */
+}
+
+/* 2. CHỈNH TOÀN BỘ FORM */
+.woocommerce-checkout input[type="text"],
+.woocommerce-checkout input[type="email"],
+.woocommerce-checkout input[type="tel"],
+.woocommerce-checkout input[type="password"],
+.woocommerce-checkout select,
+.woocommerce-checkout textarea,
+.select2-container--default .select2-selection--single {
+    border: 1px solid rgba(62, 76, 87, 0.1) !important;
+    background-color: #ffffff !important;
+    font-size: 14px !important;
+}
+
+/* 2. CHÈN TIÊU ĐỀ "BILLING DETAILS" LÊN TRÊN QUỐC GIA */
+#billing_country_field {
+    margin-top: 70px !important; /* Tạo khoảng trống phía trên ô Country */
+    position: relative;
+    padding-top: 20px !important;
+    border-top: 1px solid #f1f1f1; /* Đường kẻ phân cách nhẹ giữa 2 phần */
+}
+
+#billing_country_field::before {
+    content: "BILLING DETAILS";
+    position: absolute;
+    top: -35px; /* Đặt tiêu đề vào khoảng trống vừa tạo */
+    left: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #3e4c57; /* Màu Slate Blue */
+    text-transform: uppercase;
+}
+
+/* 1. Ẩn tiêu đề mặc định của phần Ship to different (nếu có) */
+#ship-to-different-address label span {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* 1. ẨN Ô NEWSLETTER MAILPOET (Gây rối bố cục) */
+#mailpoet_woocommerce_checkout_optin,
+.woocommerce-form__label-for-checkbox.checkbox:has(#mailpoet_woocommerce_checkout_optin) {
+    display: none !important;
+}
+
+/* Ẩn subcribe Newsletter bên checkout sidebar */
+.woocommerce-checkout .hostinger-reach-optin {
+	display: none !important;
+}
+
+/* Kiểu dáng chữ của Newsletter */
+#mailpoet_woocommerce_checkout_optin_field span {
+    font-size: 13px !important;
+    color: rgba(62, 76, 87, 0.7) !important;
+}
+
+/* 2. CHÈN TIÊU ĐỀ "SHIPPING DETAILS" VÀO KHỐI ĐỊA CHỈ MỚI */
+/* Khi checkbox được chọn, class .shipping_address sẽ hiện ra */
+.shipping_address::before {
+    content: "SHIPPING DETAILS";
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.15em; /* Giãn chữ chuẩn Prestige */
+    color: #3e4c57; /* Màu Slate Blue */
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f1f1; /* Đường kẻ mảnh đồng bộ Billing Details */
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+
+/* 3. NÚT PLACE ORDER (SYNC HỆ THỐNG 46PX) */
+#place_order {
+    background-color: #df8448 !important; /* Cam PetPosture */
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.15em !important; /* Giãn chữ mạnh mẽ */
+    height: 46px !important; /* Đồng bộ chiều cao Mini-cart & Mobile Menu */
+    width: 100% !important;
+    border: none !important;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+	font-size: 16px !important;
+}
+
+#place_order:hover {
+    background-color: #3e4c57 !important; /* Chuyển Slate Blue khi hover */
+    letter-spacing: 0.20em !important;
+}
+
+/* 4. TINH CHỈNH BẢNG TÓM TẮT ĐƠN HÀNG (YOUR ORDER TABLE) */
+.woocommerce-checkout-review-order-table thead th, 
+.woocommerce-checkout-review-order-table .product-name th,
+.woocommerce-checkout-review-order-table .order-total th,
+.woocommerce-checkout-review-order-table .order-total td {
+    text-transform: uppercase !important;
+    letter-spacing: 0.12em !important;
+    color: #3e4c57 !important;
+    border-top: 2px solid #3e4c57 !important; /* Đường kẻ Slate Blue đậm hơn ở cuối đơn hàng */
+	padding: 15px 0 !important;
+}
+
+.woocommerce-checkout-review-order-table td.product-name,
+.woocommerce-checkout-review-order-table td.product-total {
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+}
+
+.shop_table tfoot th, 
+.shop_table tfoot tr td {
+    letter-spacing: 0.08em !important;
+}
+
+/* Loại bỏ border khung bên checkout sidebar */
+.woocommerce-checkout .col-inner.has-border {
+    border: none !important; /* Loại bỏ viền 2px */
+    background-color: #fafafa !important; /* Nền xám nhạt cao cấp */
+}
+
+.woocommerce-checkout label {
+    font-size: 13px !important; /* Nhãn nhỏ lại để nhường sự chú ý cho ô nhập liệu */
+    letter-spacing: 0.08em !important; /* Giãn chữ rộng ra để tạo "khoảng thở" Luxury */
+    font-weight: 700 !important; /* Chữ đậm nhưng nhỏ sẽ cực kỳ sắc sảo */
+    color: rgba(62, 76, 87, 0.7) !important; /* Màu Slate Blue mờ nhẹ, đồng bộ hệ thống */
+    margin-bottom: 10px !important; /* Khoảng cách từ nhãn xuống ô nhập liệu thoáng hơn */
+    display: block;
+}
+
+/* Loại bỏ dấu sao đỏ (*) mặc định để nhìn form "sạch" hơn */
+.woocommerce-checkout label .required {
+    color: #df8448 !important; /* Chuyển dấu sao sang màu Cam PetPosture tinh tế */
+    text-decoration: none !important;
+    font-size: 14px;
+}
+
+/* Thông báo khi quên checkbox */
+.checkout-inline-error-message {
+	font-size: 14px !important;
+	color: #ff0000 !important;
+}
+/* =========================== */
+
+/* === ORDER COMPLETE PAGE === */
+
+/* 1. TRIỆT TIÊU THÀNH PHẦN CŨ */
+.woocommerce-order p:not(.pp-quiet-luxury-wrapper p),
+.woocommerce .woocommerce-order .large-5 { 
+	display: none !important; 
+}
+
+.woocommerce .woocommerce-order .large-7 {
+	width: 100% !important; 
+	max-width: 100% !important;
+	flex: 0 0 100% !important;
+	background: transparent !important; 
+	padding: 0 !important;
+	border: none !important;
+}
+
+.pp-quiet-luxury-wrapper {
+	margin-left: 15px !important;
+	margin-right: 15px !important;
+}
+
+/* 2. HERO SECTION */
+.pp-hero-luxury {
+    background-color: #f9f9f9 !important;
+    padding: 60px 20px !important;
+    text-align: center;
+    border-radius: 12px;
+    margin-bottom: 40px !important;
+}
+
+.pp-hero-luxury h1 { 
+	color: #3e4c57; 
+	font-size: 32px; 
+	font-weight: 700; 
+}
+
+.pp-hero-luxury p { 
+	font-size: 18px !important;
+	color: #666; 
+}
+
+.pp-icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border: 2px solid #3e4c57; /* Viền circle mảnh sang trọng */
+    border-radius: 50%;
+    color: #3e4c57;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* 3. GRID SYSTEM & EQUAL HEIGHT */
+.pp-luxury-grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important; /* Hai cột luôn bằng chiều cao nhau */
+    gap: 30px;
+}
+
+.pp-card-left { 
+	flex: 1; 
+	min-width: 0; /* Cho phép cột trái co lại dưới 600px để nhường chỗ ở màn 1024px */
+}
+
+.pp-card-right { 
+	width: 400px; 
+	flex-shrink: 0;
+	display: flex !important; 
+	flex-direction: column !important; 
+}
+
+/* 4. CARD BOX DESIGN */
+.pp-card-box {
+    background: #ffffff !important;
+    border: 1.5px solid #f2f2f2 !important;
+    border-radius: 12px !important;
+    padding: 35px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
+    margin-bottom: 25px;
+    height: auto;
+}
+
+.pp-card-right .pp-card-box {
+    flex-grow: 1 !important; /* Ép box Details kéo dài xuống đáy */
+} 
+
+/* 5. TYPOGRAPHY & FONT SIZE (TĂNG KÍCH THƯỚC) */
+.pp-card-label {
+    font-weight: 700 !important;
+    color: #3e4c57 !important;
+    text-transform: none !important; /* Sentence case */
+    margin-bottom: 25px !important;
+    display: block;
+}
+
+.pp-summary-row, 
+.pp-email-block span, 
+.pp-luxury-table td, 
+.pp-luxury-table th, 
+.pp-addr-item {
+    font-size: 16px !important; /* Cỡ chữ nội dung chuẩn 16px */
+    line-height: 1.6;
+}
+
+.pp-luxury-table th {
+	text-transform: capitalize !important;
+}
+
+/* 6. EMAIL BLOCK */
+.pp-email-block strong { 
+	display: block; 
+	color: #3e4c57; 
+	font-size: 16px; 
+	margin-bottom: 5px; 
+}
+
+.pp-email-block span { 
+	font-weight: 500; 
+	color: #666; 
+}
+
+/* 7. ADDRESS CONTAINER (SHIPPING FAR RIGHT) */
+.pp-address-container { 
+	display: flex; 
+	justify-content: space-between; /* Đẩy Billing sang trái, Shipping sang phải */
+	width: 100%; 
+}
+
+.pp-addr-item h5 { 
+  font-size: 16px; 
+	font-weight: 700; 
+	color: #3e4c57; 
+  text-transform: none !important;   margin-bottom: 10px; 
+}
+
+
+/* 8. TABLE & PRICE ALIGNMENT */
+.pp-luxury-table { 
+	width: 100%; 
+	border-collapse: collapse;
+	margin-bottom: auto; 
+}
+
+.pp-luxury-table td, 
+.pp-luxury-table th { 
+	padding: 15px 0; 
+	border-top: 1px solid #f9f9f9; }
+
+.pp-prod-name { 
+	text-align: left !important;
+	color: #3e4c57; 
+}
+
+.pp-amount-right { 
+	text-align: right !important;
+	font-weight: 600; 
+	color: #3e4c57; 
+}
+
+/* 9. TOTAL HIGHLIGHT */
+.pp-total-highlight th, 
+.pp-total-highlight td {
+    font-size: 20px !important; /* Chữ Total nổi bật */
+    font-weight: 800 !important;
+    color: #3e4c57 !important;
+    border-top: 2px solid #3e4c57 !important;
+    padding-top: 20px !important;
+}
+
+.pp-total-highlight th { 
+	text-align: left !important; 
+}
+
+.pp-total-highlight td { 
+	text-align: right !important; 
+}
+
+.pp-summary-row { 
+	display: flex; 
+	justify-content: space-between;
+	padding: 12px 0; 
+	border-bottom: 1px solid #f9f9f9; 
+}
+
+.pp-luxury-line { 
+	height: 1px; 
+	background: #f0f0f0; 
+	margin: 30px 0;
+}
+/* =========================== */
+
+/* ==== ORDER COMPLETE PAGE: TABLET & PHONE ==== */
+
+/* 1. TOÁN TỬ CHO TABLET (Màn hình nhỏ hơn 991px) */
+@media (max-width: 1023px) {
+    .pp-luxury-grid {
+        flex-direction: column !important; /* Xếp chồng 2 cột chính thành 1 hàng dọc */
+    }
+
+    .pp-card-left {
+        min-width: 100% !important; /* Bỏ giới hạn 600px để card co giãn theo màn hình */
+    }
+
+    .pp-card-right {
+        width: 100% !important; /* Cột Order Details chiếm trọn chiều ngang */
+    }
+    
+    .pp-card-right .pp-card-box {
+        height: auto !important; /* Tablet không cần ép bằng đáy cột trái nữa */
+    }
+}
+
+/* 2. TOÁN TỬ CHO PHONE (Màn hình nhỏ hơn 767px) */
+@media (max-width: 767px) {
+    /* Hero Section: Giảm padding để tiết kiệm diện tích */
+    .pp-hero-luxury {
+        padding: 40px 15px !important;
+        margin-bottom: 25px !important;
+    }
+
+    .pp-hero-luxury h1 {
+        font-size: 24px !important; /* Giảm cỡ chữ tiêu đề cảm ơn */
+    }
+
+    .pp-hero-luxury p {
+        font-size: 16px !important;
+    }
+
+    /* Card Box: Giảm padding bên trong để chữ không bị tràn */
+    .pp-card-box {
+        padding: 25px 15px !important;
+    }
+
+    .pp-card-label {
+			  font-size: 20px !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Địa chỉ: Chuyển từ hàng ngang sang hàng dọc cho dễ đọc */
+    .pp-address-container {
+        flex-direction: column !important;
+        gap: 25px !important;
+    }
+
+    /* Bảng sản phẩm: Tối ưu khoảng cách */
+    .pp-luxury-table td, 
+    .pp-luxury-table th {
+        padding: 12px 0 !important;
+    }
+
+    .pp-total-highlight th, 
+    .pp-total-highlight td {
+        font-size: 18px !important; /* Giảm cỡ chữ Total để không bị tràn dòng */
+    }
+}
+/* =========================== */
+
+/* PETPOSTURE: ABSOLUTE LOGO CENTER FIX */
+
+@media (max-width: 850px) {
+    /* 1. Thiết lập khung Header làm mốc tọa độ chuẩn */
+    .header-main .header-inner {
+        position: relative !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+    }
+	
+
+    /* 2. NHẤC BỔNG LOGO VÀO CHÍNH GIỮA 50% MÀN HÌNH */
+    /* Cách này giúp logo không bị các icon hai bên xô đẩy */
+    .header-main .flex-col.logo {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: auto !important;
+        z-index: 100 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. ÉP MENU VÀ SEARCH QUAY LẠI SÁT LỀ TRÁI */
+    .header-main .flex-col.left,
+    .header-main .nav-left {
+        display: flex !important;
+        justify-content: flex-start !important; /* Buộc phải ở bên trái */
+        flex: 1 !important;
+        z-index: 10 !important;
+        gap: 15px !important; /* Khoảng cách giữa Hamburger và Search */
+    }
+
+    /* 4. ÉP GIỎ HÀNG VỀ SÁT LỀ PHẢI */
+    .header-main .flex-col.right {
+        display: flex !important;
+        justify-content: flex-end !important;
+        flex: 1 !important;
+        z-index: 10 !important;
+    }
+
+    /* Tinh chỉnh ảnh logo để không bị mờ */
+    #logo img {
+        max-height: 70px !important; 
+        width: auto !important;
+    }
+}
